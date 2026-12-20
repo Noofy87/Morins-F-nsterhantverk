@@ -170,13 +170,42 @@ if(!ccGetConsent()){document.addEventListener('DOMContentLoaded',ccShowBanner);}
 <p>Fönsterrenovering, tillverkning och försäljning av fönster — utfört med omsorg om ditt hus, i Östersund och Jämtland.</p>
 </section>
 <main>
+<!-- Recensioner: betyg 5,0/22 stöds av publika Google-aggregatorer 2026-12-20.
+     Robin bekräftar betyg + antal mot sin Google-profil och godkänner citaten
+     ordagrant före live. Inget aggregateRating-schema (självrecenserande betyg). -->
+<div style="background:#fff;border:1px solid #e5e0d5;padding:1.6rem 2rem;margin:0 0 2.5rem;text-align:center">
+<p style="font-size:1.15rem;margin-bottom:0.4rem"><span style="color:#8b6f47;letter-spacing:0.15em" aria-hidden="true">★★★★★</span> <strong>5,0 av 5 på Google</strong> · 22 recensioner</p>
+<p style="color:#5a5a5a;margin-bottom:0.4rem">”Enkel kontakt. Goda råd. Lokalt hantverk till bra pris.” — Emma Lidar</p>
+<p style="color:#5a5a5a;margin-bottom:0.8rem">”Mycket nöjd med Morins som renoverat våra fönster. Robin är väldigt professionell, kunnig och ärlig.” — Anneli Stensson Jonsson</p>
+<p style="margin-bottom:0"><a href="https://www.google.com/maps/search/?api=1&query=Morins+F%C3%B6nsterhantverk+Snickeri+%C3%96stersund" target="_blank" rel="noopener" style="color:#8b6f47;text-decoration:none;font-weight:bold">Se alla recensioner på Google →</a></p>
+</div>
 <h2>Mina tjänster</h2>
 <p>Hos mig kan du få hjälp med dina fönster till ditt hus. Jag säljer fönster i gammal stil med vackra profiler och äkta kittad spröjs. Jag kan även hjälpa dig med att renovera dina fönster istället för att byta ut dem. Vinsterna med en fönsterrenovering är många — kontakta mig så går vi igenom just ditt behov.</p>
 <div class="services">
 <div class="service-card"><h3>Fönsterrenovering</h3><p>Renovering av befintliga fönster bevarar husets karaktär och är ofta både miljövänligare och mer ekonomiskt än att byta ut dem.</p><a class="btn" href="fonsterrenovering.html">Läs mer →</a></div>
-<div class="service-card"><h3>Kulturfönster</h3><p>Fönster i gammal stil med traditionella profiler och kittad spröjs — för dig som vill bevara husets karaktär.</p><a class="btn" href="kulturfonster.html">Läs mer →</a></div>
+<div class="service-card"><h3>Kulturfönster</h3><p>Fönster i gammal stil med traditionella profiler och kittad spröjs — för dig som vill bevara husets karaktär.</p><a class="btn" href="kulturfonster.html">Läs mer →</a> <a class="btn" href="kulturfonster.html#bygg">Bygg ditt fönster →</a></div>
 </div>
 <p style="text-align:center;margin:2.5rem 0 0"><a href="https://www.google.com/maps/search/?api=1&query=Morins+F%C3%B6nsterhantverk+Snickeri+%C3%96stersund" target="_blank" rel="noopener" style="color:#8b6f47;text-decoration:none;font-weight:bold;font-size:1.1rem">Se mina recensioner på Google →</a></p>
+<!--
+  FÖRE / EFTER — förberedd mall, aktiveras när Robin har bilder med kundtillstånd.
+  Så aktiveras den:
+  1. Lägg bilderna i images/ med beskrivande namn, t.ex.
+     fore-efter-froson-fore.jpg och fore-efter-froson-efter.jpg
+     (före + efter från samma vinkel, gärna 1–3 projekt).
+  2. Ta bort kommentarsmarkeringarna runt sektionen nedan och byt ut
+     bildvägar, alt-texter, ort och åtgärd per projekt.
+  3. Reglaget behöver ingen extra kod utöver det lilla scriptet i mallen.
+
+<h2>Före och efter</h2>
+<p>Samma fönster, före och efter renovering. Dra reglaget och jämför.</p>
+<div class="fore-efter" style="position:relative;max-width:800px;margin:2rem auto;overflow:hidden">
+  <img src="images/fore-efter-ORT-fore.jpg" alt="Fönster före renovering, ORT" loading="lazy" style="width:100%;height:auto;display:block">
+  <img src="images/fore-efter-ORT-efter.jpg" alt="Samma fönster efter renovering, ORT" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(0 0 0 50%)">
+  <input type="range" min="0" max="100" value="50" aria-label="Jämför före och efter" style="width:100%;accent-color:#8b6f47;margin-top:0.8rem"
+    oninput="this.previousElementSibling.style.clipPath='inset(0 0 0 '+this.value+'%)'">
+</div>
+<p style="text-align:center;color:#5a5a5a">Renovering av kopplade fönster, ORT</p>
+-->
 <h2 style="margin-top:3rem">Senaste från verkstaden</h2>
 <p>Följ mitt löpande arbete på Instagram — nytillverkade fönster, renoveringar och dörrar från verkstaden i Östersund.</p>
 <div style="margin:2rem 0">
