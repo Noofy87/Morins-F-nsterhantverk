@@ -289,9 +289,16 @@ if(!ccGetConsent()){document.addEventListener('DOMContentLoaded',ccShowBanner);}
 </main>
 <footer>
 <p><strong>Morins Fönsterhantverk & Snickeri AB</strong></p>
-<p><a href="https://www.google.com/maps/search/?api=1&query=Morins+F%C3%B6nsterhantverk+Kolarev%C3%A4gen+12J+%C3%96stersund" target="_blank" rel="noopener" style="color:#ccc;text-decoration:none">Kolarevägen 12J · 831 72 Östersund</a> · 063-391 80 60</p>
+<p><a href="https://www.google.com/maps/search/?api=1&query=Morins+F%C3%B6nsterhantverk+Kolarev%C3%A4gen+12J+%C3%96stersund" target="_blank" rel="noopener" style="color:#ccc;text-decoration:none">Kolarevägen 12J · 831 72 Östersund</a> · <a href="tel:+46633918060">063-391 80 60</a></p>
 <p style="margin-top:1rem"><a href="kontakt.html">Kontakta mig</a> · <a href="cookies.html">Cookie-inställningar</a></p>
 </footer>
 <script src="bygg.js" defer></script>
+<script>
+/* Krympande header på mobil (style.css, @media max-width:640px) */
+(function(){var h=document.querySelector('header');if(!h)return;var ticking=false;
+function update(){h.classList.toggle('compact',window.scrollY>140);ticking=false;}
+window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(update);}},{passive:true});
+update();})();
+</script>
 </body>
 </html>
