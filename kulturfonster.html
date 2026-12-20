@@ -20,6 +20,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta property="og:locale" content="sv_SE">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="bygg.css">
 <meta name="keywords" content="kulturfönster, kulturfönster östersund, nya träfönster, fönster gammal stil, kittad spröjs, spröjsade fönster, träfönster tillverkning, fönster kopplade bågar">
 <meta name="geo.region" content="SE-Z">
 <meta name="geo.placename" content="Östersund">
@@ -183,7 +184,106 @@ if(!ccGetConsent()){document.addEventListener('DOMContentLoaded',ccShowBanner);}
 <h2>Fönster i gammal stil</h2>
 <p>Mina träfönster har vackra profiler och äkta kittad spröjs. Oavsett om du bygger nytt, gör en tillbyggnad eller bara behöver byta ut något enstaka fönster så kan jag hjälpa dig. Profilerna följer den svenska byggnadstraditionen och passar allt från äldre timmerhus till nybyggda hus där man vill ha det traditionella uttrycket.</p>
 <h2>Beställning</h2>
-<p>När du kontaktar mig är det bra om du kan beskriva fönstret så specifikt som möjligt — till exempel antal lufter, spröjsindelning, mått, färg och om det ska vara kopplade fönster eller enkelbåge. Har du en skiss, fönsteruppställning eller ett foto är det mycket värdefullt. Är du osäker går det också bra — då hjälper jag dig komma fram till rätt lösning.</p>
+<p>När du kontaktar mig är det bra om du kan beskriva fönstret så specifikt som möjligt — till exempel antal lufter, spröjsindelning, mått, färg och om det ska vara kopplade fönster eller enkelbåge. Har du en skiss, fönsteruppställning eller ett foto är det mycket värdefullt. Är du osäker går det också bra — då hjälper jag dig komma fram till rätt lösning. Vill du hellre visa mig exakt hur du tänker kan du rita fönstret själv här nedanför.</p>
+<section id="bygg" class="bygg">
+<h2>Bygg ditt fönster</h2>
+<p>Här kan du själv sätta ihop ditt fönster — mått, lufter, spröjs, färg och glas — och se ritningen direkt. Spara de modeller du vill ha offert på och skicka förfrågan till mig, så återkommer jag med förslag och pris. Slutliga mått fastställer jag alltid efter bedömning.</p>
+<div id="bygg-root">
+  
+    <div class="config">
+      <div>
+        <h3>Rita ditt fönster — se det direkt</h3>
+        <p>Välj mått, spröjs, färg och glas — ritningen uppdateras direkt och följer med när du skickar förfrågan till mig. Slutliga mått och pris fastställer jag efter bedömning.</p>
+        <div class="drawing" style="margin-top:22px"><svg id="windowSvg" viewBox="0 0 560 600" role="img" aria-label="Dynamisk ritning av valt fönster"></svg></div>
+      </div>
+      <div class="controls">
+        <div class="control"><label>Produkt</label><div class="seg" data-group="product"><button data-value="Fönster">Fönster</button><button data-value="Fönsterdörr">Fönsterdörr</button></div></div>
+        <div class="control" id="windowTypeCtl"><label>Fönstertyp</label><div class="seg" data-group="windowType"><button data-value="Vanligt">Vanligt fönster</button><button data-value="Korspost">Korspostfönster</button></div></div>
+        <div class="control"><label>Konstruktion</label><div class="seg" data-group="construction"><button data-value="1+1">1+1 kopplat</button><button data-value="2+1">2+1 kopplat</button></div></div>
+        <div class="control"><label>Spröjs även i innerbågen</label><div class="seg" data-group="innerSprojs"><button data-value="Nej">Nej</button><button data-value="Ja">Ja</button></div><p class="note" id="innerSprojsNote">Möjligt vid 1+1. Vid 2+1 sitter spröjsen i ytterbågen.</p></div>
+        <div class="control"><label>Bredd <output id="widthOut"></output></label><input id="width" type="range" min="600" max="2400" step="50"></div>
+        <div class="control"><label>Höjd <output id="heightOut"></output></label><input id="height" type="range" min="800" max="2400" step="50"></div>
+        <div class="control" id="lufterCtl"><label>Lufter i bredd</label><div class="seg" data-group="lufter"><button data-value="1">1 luft</button><button data-value="2">2 lufter</button><button data-value="3">3 lufter</button><button data-value="4">4 lufter</button><button data-value="5">5 lufter</button><button data-value="6">6 lufter</button></div></div>
+        <div class="control" id="korsLufterCtl"><label>Lufter (korspost)</label><div class="seg" data-group="lufter"><button data-value="2">2-luft · 1 nere + 1 uppe</button><button data-value="4">4-luft · 2 nere + 2 uppe</button><button data-value="6">6-luft · 3 nere + 3 uppe</button></div></div>
+        <div class="control" id="tvarCtl"><label>Tvärpostens höjd (undersida karm → undersida tvärpost) <output id="tvarOut"></output></label><input id="tvarpost" type="range" min="450" max="2000" step="10" value="1200"><p class="note">Den liggande tvärposten delar fönstret — de övre lufterna blir lägre ju högre du sätter den.</p></div>
+        <div class="control"><label id="sprojsLabel">Spröjsbild per luft</label><div class="seg" data-group="sprojs"><button data-value="Inga">Inga</button><button data-value="1:0">1:0</button><button data-value="2:0">2:0</button><button data-value="3:0">3:0</button><button data-value="1:1">1:1</button><button data-value="2:1">2:1</button><button data-value="3:1">3:1</button><button data-value="4:1">4:1</button><button data-value="romb">romb</button><button data-value="kryss">kryss</button><button data-value="XX">XX</button><button data-value="Y romb">Y romb</button><button data-value="YY romb">YY romb</button><button data-value="XXX">XXX</button></div></div>
+        <div class="control" id="sprojsTopCtl" style="display:none"><label>Spröjsbild övre lufter</label><div class="seg" data-group="sprojsTop"><button data-value="Inga">Inga</button><button data-value="1:0">1:0</button><button data-value="2:0">2:0</button><button data-value="3:0">3:0</button><button data-value="1:1">1:1</button><button data-value="2:1">2:1</button><button data-value="3:1">3:1</button><button data-value="4:1">4:1</button><button data-value="romb">romb</button><button data-value="kryss">kryss</button><button data-value="XX">XX</button><button data-value="Y romb">Y romb</button><button data-value="YY romb">YY romb</button><button data-value="XXX">XXX</button></div></div>
+        <div class="control" id="doorCtl"><label>Dörrtyp</label><div class="seg" data-group="doorType"><button data-value="Enkeldörr">Enkeldörr</button><button data-value="Pardörr">Pardörr</button></div></div>
+        <div class="control" id="hingeCtl"><label>Hängning (sett utifrån)</label><div class="seg" data-group="hinge"><button data-value="Vänster">Vänsterhängd</button><button data-value="Höger">Högerhängd</button></div></div>
+        <div class="control"><label>Målas med linoljefärg</label><div class="seg" data-group="linolja"><button data-value="Ja">Ja — kittet övermålas</button><button data-value="Nej">Nej — LAseal-kitt</button></div><p class="note" id="kittInfo"></p></div>
+        <div class="control" id="brostCtl"><label>Bröstningshöjd (undersida karm → glaskant) <output id="brostOut"></output></label><input id="brostning" type="range" min="300" max="1400" step="10" value="900"></div>
+        <div class="control" id="rombCtl"><label>Rombens storlek <output id="rombSizeOut"></output></label><input id="rombSize" type="range" min="55" max="145" step="5" value="100">
+        <label style="margin-top:10px">Signalglas i romben</label><div class="seg" data-group="rombGlass"><button data-value="Klart">Klart</button><button data-value="Grönt">Grönt</button><button data-value="Gult">Gult</button><button data-value="Rött">Rött</button><button data-value="Blått">Blått</button></div></div>
+        <div class="control"><label>2-färgsmålning</label><div class="seg" data-group="twoColor"><button data-value="Nej">En kulör</button><button data-value="Ja">Olika ute / inne</button></div></div>
+        <div class="control"><label>Utvändig kulör · <output id="colorOut"></output></label><div class="swatches" id="swatches" style="display:none"></div><div id="ncsOut"></div></div>
+        <div class="control" id="insideColorCtl"><label>Invändig kulör · <output id="colorInOut"></output></label><div id="ncsIn"></div></div>
+        <div class="control"><label>Glas utvändigt</label><div class="seg" data-group="glassOut"><button data-value="Planglas">Planglas</button><button data-value="Restoverglas">Restoverglas (munblåst karaktär)</button></div></div>
+        <div class="control" id="glassInCtl"><label>Glas invändigt</label><div class="seg" data-group="glassIn"><button data-value="Planglas">Planglas</button><button data-value="Energiglas">Energiglas</button></div></div>
+        <div class="specs">
+          <div class="specbox"><b id="specSize">–</b><span>Yttermått</span></div>
+          <div class="specbox"><b id="specPanes">–</b><span>Glasrutor</span></div>
+          <div class="specbox"><b id="specArea">–</b><span>Ungefärlig glasarea</span></div>
+          <div class="specbox"><b id="specSprojs">–</b><span>Spröjslängd</span></div>
+          <div class="specbox"><b>115 mm</b><span id="specProfile">TKFU 11 profildjup</span></div>
+          <div class="specbox"><b>42 / 57 / 26</b><span>karm / mittpost / spröjs mm</span></div>
+        </div>
+        <div class="control" id="saveCtl"><label>Spara till offert</label>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <label style="display:flex;gap:6px;align-items:center">Antal <input id="saveCount" type="number" min="1" max="99" value="1" style="width:72px;border:1px solid #d4c9b0;background:#fff;color:#2b2b2b;padding:10px 12px;font:inherit;min-height:44px"></label>
+            <button class="btn primary" id="saveToQuote" type="button" style="justify-content:center">Spara till offert</button>
+          </div>
+          <p class="note">Spara modellen du ritat, ändra sedan mått eller val och spara fler — alla poster följer med i offertunderlaget.</p>
+          <div id="savedList"></div>
+        </div>
+        <div class="specbox"><b id="complexityLabel">–</b><span>Omfattning</span><div class="meter"><i id="complexityBar"></i></div></div>
+        <p class="note" style="color:#a9c8b8;margin-top:-8px">Omfattningen ger mig en första bild av arbetet — priset får du i offerten.</p>
+        <a class="btn primary" id="sendDrawing" href="#offert" style="justify-content:center">Skicka ritningen till mig →</a>
+      </div>
+    </div>
+  
+
+  
+    <h3 class="bygg-sub">Öppna bågarna — vänd på det</h3><div class="head"><p>Samma fönster som du just ritade — dra för att vända på det och prova hur bågarna öppnas.</p></div>
+    <div class="three-wrap" id="threeWrap">
+      <canvas id="threeCanvas" aria-label="Modell av ditt valda fönster som du kan vända på"></canvas>
+      <div class="three-ui">
+        <label>Öppna bågarna <output id="openOut">0°</output></label>
+        <input id="open3d" type="range" min="0" max="75" value="0" aria-label="Öppna fönsterbågarna">
+        <button class="btn ghost" id="spinBtn" type="button">Starta rotation</button>
+      </div>
+    </div>
+  
+
+  <div id="offert">
+    <h3 class="bygg-sub">Skicka så tittar jag på det</h3><div class="head"><p>Fyll i dina uppgifter så skickas ritningen och underlaget direkt till mig. Bifoga gärna bilder på fönstren i ett mejl efteråt.</p></div>
+    <div class="quote">
+      <form id="quoteForm" novalidate>
+        <div class="form-errors" id="formErrors" role="alert"></div>
+        <label class="field">Namn *<input id="custName" type="text" autocomplete="name" placeholder="Ditt namn"></label>
+        <label class="field">Telefon<input id="custPhone" type="tel" autocomplete="tel" inputmode="tel" placeholder="Till exempel 070-123 45 67"></label>
+        <label class="field">E-post<input id="custEmail" type="email" autocomplete="email" inputmode="email" placeholder="din@epost.se"></label>
+        <p class="note" style="margin:-4px 0 14px">Fyll i telefon eller e-post — det räcker med ett av dem, så kan jag nå dig.</p>
+        <label class="field">Ort<input id="place" placeholder="Till exempel Frösön"></label>
+        <label class="field">Typ av jobb<select id="job"><option>Fönsterrenovering</option><option>Nya kulturfönster</option><option>Bedömning / råd</option><option>Annat snickeri</option></select></label>
+        <label class="field">Antal fönster<input id="count" type="number" min="1" placeholder="Till exempel 8"></label>
+        <label class="field">Meddelande<textarea id="message" placeholder="Husets ålder, skick, önskad tidsram…"></textarea></label>
+        <label class="hp" aria-hidden="true">Lämna tomt<input id="hpWebsite" type="text" tabindex="-1" autocomplete="off"></label>
+        <input id="formStartedAt" type="hidden" value="">
+        <button class="btn primary send-btn" id="sendQuote" type="submit">Skicka förfrågan till Robin</button>
+        <p class="note">Din ritning och dina sparade poster följer med automatiskt. Inget konto behövs.</p>
+      </form>
+      <div>
+        <div class="quote-done" id="quoteDone" role="status"></div>
+        <h3 style="margin-bottom:10px">Så här ser underlaget ut</h3>
+        <div class="summary" id="summary">Din förfrågan — inklusive din ritning — visas här.</div>
+        <div class="actions">
+          <button class="btn ghost" id="buildQuote" type="button">Uppdatera förhandsvisning</button>
+          <button class="btn ghost" id="downloadPng" type="button">Ladda ner ritningen (PNG)</button>
+          <a class="btn ghost" id="mailQuote" href="mailto:robin@morinsfonsterhantverk.se">Öppna i mejl</a>
+          <a class="btn ghost" href="tel:+46633918060">Ring 063-391 80 60</a>
+        </div>
+</div>
+</section>
 <h2>Detaljer och beslag</h2>
 <p>Beslagen är en viktig del av fönstret — de ska fungera felfritt och hålla länge. Jag använder traditionella förnicklade beslag som passar fönstrets karaktär.</p>
 <div style="display:flex;gap:1rem;margin:1.5rem 0 2rem;flex-wrap:wrap"><div style="flex:1;min-width:250px"><img src="images/beslag-hakar.jpg" alt="Förnicklat beslag och stängningshakar på vitmålat fönster" style="width:100%;height:auto;display:block"></div><div style="flex:1;min-width:250px"><img src="images/beslag-narbild.jpg" alt="Närbild på förnicklade fönsterbeslag" style="width:100%;height:auto;display:block"></div></div>
@@ -191,6 +291,8 @@ if(!ccGetConsent()){document.addEventListener('DOMContentLoaded',ccShowBanner);}
 <h3>Behöver du nya fönster i gammal stil?</h3>
 <p>Beskriv gärna ditt projekt så återkommer jag med förslag och offert. Det går också bra att ringa.</p>
 <div class="cta-buttons">
+<a href="#bygg" class="cta-link">Bygg ditt fönster →</a>
+<span class="cta-divider">·</span>
 <a href="kontakt.html" class="cta-link">Skicka meddelande →</a>
 <span class="cta-divider">·</span>
 <a href="tel:+46633918060" class="cta-link">Ring 063-391 80 60</a>
@@ -202,5 +304,6 @@ if(!ccGetConsent()){document.addEventListener('DOMContentLoaded',ccShowBanner);}
 <p><a href="https://www.google.com/maps/search/?api=1&query=Morins+F%C3%B6nsterhantverk+Kolarev%C3%A4gen+12J+%C3%96stersund" target="_blank" rel="noopener" style="color:#ccc;text-decoration:none">Kolarevägen 12J · 831 72 Östersund</a> · 063-391 80 60</p>
 <p style="margin-top:1rem"><a href="kontakt.html">Kontakta mig</a> · <a href="cookies.html">Cookie-inställningar</a></p>
 </footer>
+<script src="bygg.js" defer></script>
 </body>
 </html>
