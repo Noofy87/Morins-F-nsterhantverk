@@ -107,12 +107,6 @@
     document.getElementById('heightOut').textContent=H+' mm';
     document.getElementById('colorOut').textContent=c.name;document.getElementById('colorInOut').textContent=ci.name;document.getElementById('insideColorCtl').style.display=state.twoColor==='Ja'?'':'none';
     var kc=kittChoice();state.kittHex=kc.hex;state.kittName=kc.name;var ki=document.getElementById('kittInfo');if(ki)ki.textContent='Kitt: '+kc.name+'.';
-    document.getElementById('specSize').textContent=W+' × '+H;
-    document.getElementById('specPanes').textContent=panes;
-    document.getElementById('specArea').textContent=glassArea.toFixed(2).replace('.',',')+' m²';
-    document.getElementById('specSprojs').textContent=sprojsLen.toFixed(1).replace('.',',')+' m';
-    document.getElementById('complexityLabel').textContent=complexity<42?'Enkel':complexity<68?'Medel':'Avancerad';
-    document.getElementById('complexityBar').style.width=complexity+'%';
   }
   function render(){
     document.getElementById('width').value=state.width;document.getElementById('height').value=state.height;
@@ -123,7 +117,7 @@
     root.querySelectorAll('[data-group="innerSprojs"] button').forEach(function(btn){btn.disabled=state.construction==='2+1';btn.style.opacity=btn.disabled?.45:1;});
     document.getElementById('innerSprojsNote').textContent=state.construction==='2+1'?'Inte möjligt vid 2+1 — spröjsen sitter i ytterbågen.':'Möjligt vid 1+1, både på fönster och fönsterdörr.';
     var code=state.product==='Fönsterdörr'?(state.construction==='2+1'?'TKDU 21 (syntes)':state.innerSprojs==='Ja'?'TKDU 11-S':'TKDU 11'):(state.construction==='2+1'?'TKFU 21':state.innerSprojs==='Ja'?'TKFU 11-S':'TKFU 11');
-    var pt=document.getElementById('profileTitle');if(pt)pt.textContent='Profilen · '+code;var sp=document.getElementById('specProfile');if(sp)sp.textContent=code+' profildjup';
+    var pt=document.getElementById('profileTitle');if(pt)pt.textContent='Profilen · '+code;
     var px=document.getElementById('profileText');if(px)px.textContent=state.product+', utåtgående '+state.construction+'-glas kopplat'+(state.innerSprojs==='Ja'?', spröjs även i innerbågen':'')+'. Profildjup 115 mm, karm 42 mm och spröjs 26 mm — så följer det nya fönstret husets original.';
     if(state.product==='Fönsterdörr')state.lufter=state.doorType==='Pardörr'?2:1;
     var isKors=state.product==='Fönster'&&state.windowType==='Korspost';
@@ -209,7 +203,7 @@
   }
   function buildQuoteText(){
     readForm();
-    var lines=['Hej Robin!','', 'Jag vill ha hjälp med: '+state.job];
+    var lines=['Offertförfrågan — Morins Fönsterhantverk','', 'Typ av jobb: '+state.job];
     if(state.custName)lines.push('Namn: '+state.custName);
     if(state.custPhone)lines.push('Telefon: '+state.custPhone);
     if(state.custEmail)lines.push('E-post: '+state.custEmail);
@@ -224,20 +218,17 @@
       });
     }else{
       if(state.count)lines.push('Antal fönster: '+state.count);
-      lines.push('','Mitt fönster:');
+      lines.push('','Fönster:');
       describe(snapshot()).forEach(function(l){lines.push(l);});
     }
     if(state.message)lines.push('',state.message);
-    lines.push('','Jag bifogar bilder på fönstren.');
     return lines.join('\n');
   }
   function updatePreview(){
     var sum=document.getElementById('summary');if(!sum)return;
     var text=buildQuoteText();
     sum.textContent=text;
-    document.getElementById('mailQuote').href='mailto:robin@morinsfonsterhantverk.se?subject='+encodeURIComponent('Förfrågan: '+state.job)+'&body='+encodeURIComponent(text);
   }
-  document.getElementById('buildQuote').addEventListener('click',function(){updatePreview();save();});
   ['job','place','count','message','custName','custPhone','custEmail'].forEach(function(id){
     var el=document.getElementById(id);if(!el)return;
     el.addEventListener('input',function(){readForm();save();updatePreview();});
@@ -253,7 +244,7 @@
     readForm();
     var errors=[],bad=[];
     if(!state.custName){errors.push('Fyll i ditt namn.');bad.push('custName');}
-    if(!state.custPhone&&!state.custEmail){errors.push('Fyll i telefon eller e-post så att Robin kan nå dig.');bad.push('custPhone','custEmail');}
+    if(!state.custPhone&&!state.custEmail){errors.push('Fyll i telefon eller e-post så att vi kan nå dig.');bad.push('custPhone','custEmail');}
     if(state.custEmail&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(state.custEmail)){errors.push('E-postadressen ser inte rätt ut — kontrollera den.');bad.push('custEmail');}
     if(state.custPhone&&state.custPhone.replace(/\D/g,'').length<6){errors.push('Telefonnumret ser för kort ut — kontrollera det.');bad.push('custPhone');}
     ['custName','custPhone','custEmail'].forEach(function(id){
@@ -298,10 +289,10 @@
           var what=saved.length?('ditt offertunderlag med '+total+' st ('+saved.length+' poster)'):'din ritning';
           var done=document.getElementById('quoteDone');
           done.innerHTML='<h3>Tack, '+state.custName.split(' ')[0]+'! Din förfrågan är skickad.</h3>'
-            +'<p>Jag har fått '+what+' tillsammans med dina uppgifter'
+            +'<p>Vi har fått '+what+' tillsammans med dina uppgifter'
             +(state.custPhone?' och ringer dig på '+state.custPhone:'')
             +(state.custEmail?(state.custPhone?' eller mejlar ':' och mejlar dig på ')+state.custEmail:'')
-            +'.</p><p style="margin-top:8px"><b>Vad händer nu?</b> Jag tittar på underlaget och hör av mig — normalt inom 1–3 dagar. '
+            +'.</p><p style="margin-top:8px"><b>Vad händer nu?</b> Vi tittar på underlaget och hör av oss — normalt inom 1–3 dagar. '
             +'Har du bilder på fönstren får du gärna mejla dem till robin@morinsfonsterhantverk.se.</p>';
           done.classList.add('show');
           btn.innerHTML='Förfrågan skickad ✓';
@@ -309,10 +300,11 @@
         })
         .catch(function(){
           btn.disabled=false;
-          btn.innerHTML='Skicka förfrågan till Robin';
+          btn.innerHTML='Skicka förfrågan';
           var box=document.getElementById('formErrors');
+          var mailHref='mailto:robin@morinsfonsterhantverk.se?subject='+encodeURIComponent('Förfrågan: '+state.job)+'&body='+encodeURIComponent(buildQuoteText());
           box.innerHTML='<b>Förfrågan kunde inte skickas just nu.</b><br>Dina uppgifter och din ritning finns kvar här på sidan. '
-            +'Prova igen om en stund, eller använd <b>Öppna i mejl</b> nedanför och bifoga ritningen (ladda ner den med knappen bredvid). '
+            +'Prova igen om en stund, eller <a href="'+mailHref+'">öppna förfrågan i ditt mejlprogram</a> och bifoga ritningen (ladda ner den via länken nedanför formuläret). '
             +'Det går också bra att ringa <a href="tel:+46633918060">063-391 80 60</a>.';
           box.classList.add('show');
           box.scrollIntoView({behavior:'smooth',block:'center'});

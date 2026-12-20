@@ -187,13 +187,13 @@ if(!ccGetConsent()){document.addEventListener('DOMContentLoaded',ccShowBanner);}
 <p>När du kontaktar mig är det bra om du kan beskriva fönstret så specifikt som möjligt — till exempel antal lufter, spröjsindelning, mått, färg och om det ska vara kopplade fönster eller enkelbåge. Har du en skiss, fönsteruppställning eller ett foto är det mycket värdefullt. Är du osäker går det också bra — då hjälper jag dig komma fram till rätt lösning. Vill du hellre visa mig exakt hur du tänker kan du rita fönstret själv här nedanför.</p>
 <section id="bygg" class="bygg">
 <h2>Bygg ditt fönster</h2>
-<p>Här kan du själv sätta ihop ditt fönster — mått, lufter, spröjs, färg och glas — och se ritningen direkt. Spara de modeller du vill ha offert på och skicka förfrågan till mig, så återkommer jag med förslag och pris. Slutliga mått fastställer jag alltid efter bedömning.</p>
+<p>Här kan du själv sätta ihop ditt fönster — mått, lufter, spröjs, färg och glas — och se ritningen direkt. Spara de modeller du vill ha offert på och skicka förfrågan, så återkommer vi med förslag och pris. Slutliga mått fastställs alltid efter bedömning.</p>
 <div id="bygg-root">
   
     <div class="config">
       <div>
         <h3>Rita ditt fönster — se det direkt</h3>
-        <p>Välj mått, spröjs, färg och glas — ritningen uppdateras direkt och följer med när du skickar förfrågan till mig. Slutliga mått och pris fastställer jag efter bedömning.</p>
+        <p>Välj mått, spröjs, färg och glas — ritningen uppdateras direkt och följer med när du skickar förfrågan. Slutliga mått och pris fastställs efter bedömning.</p>
         <div class="drawing" style="margin-top:22px"><svg id="windowSvg" viewBox="0 0 560 600" role="img" aria-label="Dynamisk ritning av valt fönster"></svg></div>
       </div>
       <div class="controls">
@@ -219,14 +219,6 @@ if(!ccGetConsent()){document.addEventListener('DOMContentLoaded',ccShowBanner);}
         <div class="control" id="insideColorCtl"><label>Invändig kulör · <output id="colorInOut"></output></label><div id="ncsIn"></div></div>
         <div class="control"><label>Glas utvändigt</label><div class="seg" data-group="glassOut"><button data-value="Planglas">Planglas</button><button data-value="Restoverglas">Restoverglas (munblåst karaktär)</button></div></div>
         <div class="control" id="glassInCtl"><label>Glas invändigt</label><div class="seg" data-group="glassIn"><button data-value="Planglas">Planglas</button><button data-value="Energiglas">Energiglas</button></div></div>
-        <div class="specs">
-          <div class="specbox"><b id="specSize">–</b><span>Yttermått</span></div>
-          <div class="specbox"><b id="specPanes">–</b><span>Glasrutor</span></div>
-          <div class="specbox"><b id="specArea">–</b><span>Ungefärlig glasarea</span></div>
-          <div class="specbox"><b id="specSprojs">–</b><span>Spröjslängd</span></div>
-          <div class="specbox"><b>115 mm</b><span id="specProfile">TKFU 11 profildjup</span></div>
-          <div class="specbox"><b>42 / 57 / 26</b><span>karm / mittpost / spröjs mm</span></div>
-        </div>
         <div class="control" id="saveCtl"><label>Spara till offert</label>
           <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
             <label style="display:flex;gap:6px;align-items:center">Antal <input id="saveCount" type="number" min="1" max="99" value="1" style="width:72px;border:1px solid #d4c9b0;background:#fff;color:#2b2b2b;padding:10px 12px;font:inherit;min-height:44px"></label>
@@ -235,9 +227,7 @@ if(!ccGetConsent()){document.addEventListener('DOMContentLoaded',ccShowBanner);}
           <p class="note">Spara modellen du ritat, ändra sedan mått eller val och spara fler — alla poster följer med i offertunderlaget.</p>
           <div id="savedList"></div>
         </div>
-        <div class="specbox"><b id="complexityLabel">–</b><span>Omfattning</span><div class="meter"><i id="complexityBar"></i></div></div>
-        <p class="note" style="color:#a9c8b8;margin-top:-8px">Omfattningen ger mig en första bild av arbetet — priset får du i offerten.</p>
-        <a class="btn primary" id="sendDrawing" href="#offert" style="justify-content:center">Skicka ritningen till mig →</a>
+        <a class="btn primary" id="sendDrawing" href="#offert" style="justify-content:center">Gå vidare till förfrågan →</a>
       </div>
     </div>
   
@@ -255,33 +245,31 @@ if(!ccGetConsent()){document.addEventListener('DOMContentLoaded',ccShowBanner);}
   
 
   <div id="offert">
-    <h3 class="bygg-sub">Skicka så tittar jag på det</h3><div class="head"><p>Fyll i dina uppgifter så skickas ritningen och underlaget direkt till mig. Bifoga gärna bilder på fönstren i ett mejl efteråt.</p></div>
+    <h3 class="bygg-sub">Skicka förfrågan</h3><div class="head"><p>Fyll i dina uppgifter så skickas ritningen och underlaget direkt till Morins Fönsterhantverk. Bifoga gärna bilder på fönstren i ett mejl efteråt.</p></div>
     <div class="quote">
       <form id="quoteForm" novalidate>
         <div class="form-errors" id="formErrors" role="alert"></div>
         <label class="field">Namn *<input id="custName" type="text" autocomplete="name" placeholder="Ditt namn"></label>
         <label class="field">Telefon<input id="custPhone" type="tel" autocomplete="tel" inputmode="tel" placeholder="Till exempel 070-123 45 67"></label>
         <label class="field">E-post<input id="custEmail" type="email" autocomplete="email" inputmode="email" placeholder="din@epost.se"></label>
-        <p class="note" style="margin:-4px 0 14px">Fyll i telefon eller e-post — det räcker med ett av dem, så kan jag nå dig.</p>
+        <p class="note" style="margin:-4px 0 14px">Fyll i telefon eller e-post — det räcker med ett av dem, så kan vi nå dig.</p>
         <label class="field">Ort<input id="place" placeholder="Till exempel Frösön"></label>
         <label class="field">Typ av jobb<select id="job"><option>Fönsterrenovering</option><option>Nya kulturfönster</option><option>Bedömning / råd</option><option>Annat snickeri</option></select></label>
         <label class="field">Antal fönster<input id="count" type="number" min="1" placeholder="Till exempel 8"></label>
-        <label class="field">Meddelande<textarea id="message" placeholder="Husets ålder, skick, önskad tidsram…"></textarea></label>
+        <label class="field">Meddelande<textarea id="message" placeholder="Berätta gärna mer om ditt projekt (frivilligt)"></textarea></label>
         <label class="hp" aria-hidden="true">Lämna tomt<input id="hpWebsite" type="text" tabindex="-1" autocomplete="off"></label>
         <input id="formStartedAt" type="hidden" value="">
-        <button class="btn primary send-btn" id="sendQuote" type="submit">Skicka förfrågan till Robin</button>
+        <button class="btn primary send-btn" id="sendQuote" type="submit">Skicka förfrågan</button>
         <p class="note">Din ritning och dina sparade poster följer med automatiskt. Inget konto behövs.</p>
       </form>
       <div>
         <div class="quote-done" id="quoteDone" role="status"></div>
-        <h3 style="margin-bottom:10px">Så här ser underlaget ut</h3>
-        <div class="summary" id="summary">Din förfrågan — inklusive din ritning — visas här.</div>
-        <div class="actions">
-          <button class="btn ghost" id="buildQuote" type="button">Uppdatera förhandsvisning</button>
-          <button class="btn ghost" id="downloadPng" type="button">Ladda ner ritningen (PNG)</button>
-          <a class="btn ghost" id="mailQuote" href="mailto:robin@morinsfonsterhantverk.se">Öppna i mejl</a>
-          <a class="btn ghost" href="tel:+46633918060">Ring 063-391 80 60</a>
-        </div>
+        <details class="underlag-details">
+          <summary>Visa vad som skickas</summary>
+          <div class="summary" id="summary">Din förfrågan — inklusive din ritning — visas här.</div>
+        </details>
+        <p class="note" style="margin-top:14px"><button class="textlink" id="downloadPng" type="button">Ladda ner ritningen</button></p>
+      </div>
 </div>
 </section>
 <h2>Detaljer och beslag</h2>

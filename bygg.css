@@ -34,8 +34,6 @@ html[data-theme="dark"] .bygg{--bg:#0e1512;--paper:#16211b;--ink:#eef7f1;--muted
 .bygg input[type=range]{width:100%;accent-color:#63d6aa;height:28px}
 .bygg .seg{display:flex;flex-wrap:wrap;gap:7px}.bygg .seg button{appearance:none;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#effaf3;border-radius:999px;padding:10px 13px;font-size:13px;font-weight:800;cursor:pointer;transition:.2s}.bygg .seg button[aria-pressed=true]{background:#eafff3;color:#0c241b;border-color:#eafff3}
 .bygg .swatches{display:flex;gap:9px;flex-wrap:wrap}.bygg .swatch{width:42px;height:42px;border-radius:50%;border:3px solid transparent;outline:1px solid rgba(255,255,255,.35);cursor:pointer;padding:0}.bygg .swatch[aria-pressed=true]{border-color:#63d6aa;transform:scale(1.08)}
-.bygg .specs{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.bygg .specbox{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:14px}.bygg .specbox b{display:block;font-size:22px;letter-spacing:-.03em}.bygg .specbox span{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#a9c8b8}
-.bygg .meter{height:8px;background:rgba(255,255,255,.14);border-radius:99px;overflow:hidden;margin-top:9px}.bygg .meter i{display:block;height:100%;background:linear-gradient(90deg,#63d6aa,#1e8563);border-radius:99px;transition:width .35s}
 .bygg .compare{position:relative;border-radius:26px;overflow:hidden;box-shadow:0 24px 60px rgba(18,50,38,.18)}.bygg .compare img{width:100%;height:430px;object-fit:cover;display:block}.bygg .compare .before{filter:grayscale(1) sepia(.35) brightness(.7)}.bygg .compare .after{position:absolute;inset:0}.bygg .compare .line{position:absolute;top:0;bottom:0;width:3px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.15);z-index:3}.bygg .compare .handle{position:absolute;top:50%;z-index:4;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:#fff;color:#123;display:grid;place-items:center;font-weight:900;box-shadow:0 12px 30px rgba(0,0,0,.25)}
 .bygg .tag{position:absolute;top:14px;z-index:4;background:rgba(8,25,18,.78);color:#fff;border-radius:999px;padding:7px 10px;font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase}.bygg .tag.l{left:14px}.bygg .tag.r{right:14px}
 .bygg .compare-range{width:100%;accent-color:var(--green);margin-top:14px}.bygg .note{font-size:12px;color:var(--muted);line-height:1.55;margin-top:8px}
@@ -145,10 +143,6 @@ html[data-theme="dark"] .bygg{--bg:#0e1512;--paper:#16211b;--ink:#eef7f1;--muted
 .bygg input[type=range]{accent-color:#8b6f47}
 .bygg .swatch{outline:1px solid #d4c9b0}
 .bygg .swatch[aria-pressed=true]{border-color:#8b6f47}
-.bygg .specbox{background:#faf8f4;border:1px solid #e5e0d5;border-radius:0}
-.bygg .specbox span{color:#5a5a5a}
-.bygg .meter{background:#ede5d3}
-.bygg .meter i{background:#8b6f47}
 .bygg .btn{border-radius:0;border:1px solid #8b6f47;font-family:Georgia,serif;font-weight:bold;color:#8b6f47;background:#fff}
 .bygg .btn:hover{transform:none;background:#f5efe3}
 .bygg .btn.primary{background:#8b6f47;border-color:#8b6f47;color:#fff;box-shadow:none}
@@ -170,3 +164,10 @@ html[data-theme="dark"] .bygg{--bg:#0e1512;--paper:#16211b;--ink:#eef7f1;--muted
 .bygg h3.bygg-sub{color:#3a3a3a;font-weight:normal;font-size:1.5rem;margin:2.2rem 0 .6rem}
 .bygg .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 @media(max-width:759px){.bygg .drawing{min-height:340px}.bygg #threeCanvas{height:380px}.bygg .three-wrap{min-height:380px}}
+
+/* Lugnt kundflöde: en primär knapp, underlaget dolt bakom diskret länk */
+.bygg .underlag-details{background:transparent;border:none;border-radius:0;padding:0;margin:0}
+.bygg .underlag-details summary{cursor:pointer;color:#8b6f47;font-weight:bold;font-size:15px;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:3px}
+.bygg .underlag-details .summary{margin-top:10px}
+.bygg .textlink{background:none;border:none;padding:10px 0;font:inherit;font-size:15px;font-weight:bold;color:#8b6f47;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px}
+@media(min-width:760px){.bygg .quote{grid-template-columns:1fr;max-width:680px;margin:0 auto}}
