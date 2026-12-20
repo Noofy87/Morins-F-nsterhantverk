@@ -161,6 +161,9 @@ html[data-theme="dark"] .bygg{--bg:#0e1512;--paper:#16211b;--ink:#eef7f1;--muted
 .bygg .three-ui input[type=range]{width:100%;height:32px}
 .bygg .three-ui input{accent-color:#8b6f47}
 .bygg .saved-item{background:#faf8f4!important;border:1px solid #e5e0d5!important;color:#2b2b2b!important}
+.bygg .marker-row{background:#f5efe3;border:1px solid #d4c9b0;border-radius:0;color:#2b2b2b}
+.bygg .marker-row button{color:#8c2f22}
+.bygg .note{color:#5a5a5a}
 .bygg h3.bygg-sub{color:#3a3a3a;font-weight:normal;font-size:1.5rem;margin:2.2rem 0 .6rem}
 .bygg .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 @media(max-width:759px){.bygg .drawing{min-height:340px}.bygg #threeCanvas{height:380px}.bygg .three-wrap{min-height:380px}}
