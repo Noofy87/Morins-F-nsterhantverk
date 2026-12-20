@@ -1,0 +1,118 @@
+// Offertförfrågan från "Bygg ditt fönster" (kulturfonster.html#bygg).
+// Cloudflare Pages Function: tar emot formulär + ritning (PNG, base64) och
+// mejlar Robin via Resend med ritningen som riktig bilaga.
+//
+// Uppsättning (engångs, görs av Robin):
+//   1. Konto på resend.com, lägg till domänen morinsfonsterhantverk.se.
+//   2. Lägg in DNS-posterna Resend visar (SPF/DKIM) i Cloudflare DNS.
+//   3. Skapa API-nyckel i Resend och lägg den som secret/miljövariabel
+//      RESEND_API_KEY i Cloudflare Pages. Nyckeln ska aldrig finnas i kod.
+// Saknas nyckeln svarar funktionen 503 och sidan visar fallback
+// (öppna i mejl / ladda ner ritningen / ring).
+
+const MOTTAGARE = 'robin@morinsfonsterhantverk.se';
+const AVSANDARE = 'Morins Fönsterhantverk <offert@morinsfonsterhantverk.se>';
+
+function svar(status, body) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { 'Content-Type': 'application/json; charset=utf-8' },
+  });
+}
+
+function text(v, max) {
+  return typeof v === 'string' ? v.trim().slice(0, max) : '';
+}
+
+export async function onRequestPost(context) {
+  const { request, env } = context;
+
+  let data;
+  try {
+    data = await request.json();
+  } catch {
+    return svar(400, { ok: false, error: 'ogiltig-forfragan' });
+  }
+
+  // Spam-skydd: honeypot + tidsfälla (formuläret ifyllt på under 3 sekunder).
+  if (text(data.website, 200)) return svar(200, { ok: true });
+  const startedAt = Number(data.startedAt) || 0;
+  if (startedAt && Date.now() - startedAt < 3000) {
+    return svar(400, { ok: false, error: 'for-snabbt' });
+  }
+
+  const name = text(data.name, 120);
+  const phone = text(data.phone, 40);
+  const email = text(data.email, 160);
+  const place = text(data.place, 120);
+  const job = text(data.job, 80);
+  const count = text(String(data.count ?? ''), 10);
+  const message = text(data.message, 4000);
+  const underlag = text(data.underlag, 20000);
+  const png = typeof data.png === 'string' ? data.png : '';
+
+  if (!name || (!phone && !email)) {
+    return svar(400, { ok: false, error: 'saknar-uppgifter' });
+  }
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return svar(400, { ok: false, error: 'ogiltig-epost' });
+  }
+  // Ritningen är en PNG på några hundra kB; 4 MB base64 är generöst tak.
+  if (png.length > 4_000_000 || (png && !/^[A-Za-z0-9+/=]+$/.test(png))) {
+    return svar(400, { ok: false, error: 'ogiltig-ritning' });
+  }
+
+  if (!env.RESEND_API_KEY) {
+    return svar(503, { ok: false, error: 'ej-konfigurerad' });
+  }
+
+  const amne = `Offertförfrågan: ${job || 'Fönster'} — ${name}${place ? ', ' + place : ''}`;
+  const rader = [
+    `Namn: ${name}`,
+    phone ? `Telefon: ${phone}` : null,
+    email ? `E-post: ${email}` : null,
+    place ? `Ort: ${place}` : null,
+    job ? `Typ av jobb: ${job}` : null,
+    count ? `Antal fönster: ${count}` : null,
+    '',
+    '— Offertunderlag från Bygg ditt fönster —',
+    underlag || '(inget underlag)',
+    '',
+    message ? `Meddelande:\n${message}` : null,
+    png ? 'Ritningen bifogas som PNG.' : null,
+  ].filter((r) => r !== null);
+
+  const payload = {
+    from: AVSANDARE,
+    to: [MOTTAGARE],
+    subject: amne,
+    text: rader.join('\n'),
+  };
+  if (email) payload.reply_to = email;
+  if (png) {
+    payload.attachments = [{ filename: 'ritning.png', content: png }];
+  }
+
+  let res;
+  try {
+    res = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${env.RESEND_API_KEY}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(payload),
+    });
+  } catch {
+    return svar(502, { ok: false, error: 'skickning-misslyckades' });
+  }
+  if (!res.ok) {
+    return svar(502, { ok: false, error: 'skickning-misslyckades' });
+  }
+  return svar(200, { ok: true });
+}
+
+export async function onRequest(context) {
+  if (context.request.method === 'POST') return onRequestPost(context);
+  return svar(405, { ok: false, error: 'metod-ej-tillaten' });
+}
