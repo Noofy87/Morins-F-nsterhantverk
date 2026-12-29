@@ -1,0 +1,10 @@
+# Serverkod och konfiguration ska aldrig serveras publikt.
+# Assets-katalogen är repo-roten, så allt nedan exkluderas uttryckligen.
+src/
+functions/
+wrangler.jsonc
+.assetsignore
+.git
+.wrangler
+node_modules
+.env*
