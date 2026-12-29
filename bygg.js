@@ -353,13 +353,37 @@
   // 3D-motorn (three.js) laddas först när besökaren närmar sig 3D-vyn —
   // sidan förblir lika lätt som förut för den som bara läser.
   var threeStarted=false;
-  function startThree(){
-    if(threeStarted)return;threeStarted=true;
-    var s=document.createElement('script');
-    s.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
-    s.onload=function(){var t=document.createElement('script');t.src='bygg-3d.js';document.body.appendChild(t);};
+  function threeStatus(html){
+    var el=document.getElementById('threeStatus');
+    if(el){if(html===null){el.remove();}else{el.innerHTML=html;}}
+  }
+  function loadScript(src,ok,fail){
+    var s=document.createElement('script');s.src=src;
+    s.onload=ok;s.onerror=function(){s.remove();fail();};
     document.body.appendChild(s);
   }
+  function startThree(){
+    if(threeStarted)return;threeStarted=true;
+    var attempt=0;
+    (function tryLoad(){
+      attempt++;
+      loadScript('three.min.js',function(){
+        loadScript('bygg-3d.js',function(){},retry);
+      },retry);
+      function retry(){
+        if(attempt<3){setTimeout(tryLoad,1200);}
+        else{
+          threeStatus('3D-vyn kunde inte laddas just nu. Ritningen ovan fungerar som vanligt.<br><button type="button" id="threeRetry">Försök igen</button>');
+          var b=document.getElementById('threeRetry');
+          if(b)b.addEventListener('click',function(){threeStarted=false;threeStatus('Laddar 3D-vyn…');startThree();});
+        }
+      }
+    })();
+  }
+  window.__morinThreeReady=function(){threeStatus(null);};
+  window.__morinThreeFailed=function(){
+    threeStatus('3D-vyn stöds inte i den här webbläsaren. Ritningen ovan fungerar som vanligt.');
+  };
   var wrap=document.getElementById('threeWrap');
   if(wrap&&'IntersectionObserver' in window){
     var tio=new IntersectionObserver(function(en){if(en[0].isIntersecting){startThree();tio.disconnect();}},{rootMargin:'300px'});

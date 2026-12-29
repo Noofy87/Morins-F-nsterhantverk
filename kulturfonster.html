@@ -239,6 +239,7 @@ if(!ccGetConsent()){document.addEventListener('DOMContentLoaded',ccShowBanner);}
     <h3 class="bygg-sub">Öppna bågarna — vänd på det</h3><div class="head"><p>Samma fönster som du just ritade — dra för att vända på det och prova hur bågarna öppnas.</p></div>
     <div class="three-wrap" id="threeWrap">
       <canvas id="threeCanvas" aria-label="Modell av ditt valda fönster som du kan vända på"></canvas>
+      <p class="three-status" id="threeStatus" role="status">Laddar 3D-vyn…</p>
       <div class="three-ui">
         <label>Öppna bågarna <output id="openOut">0°</output></label>
         <input id="open3d" type="range" min="0" max="75" value="0" aria-label="Öppna fönsterbågarna">

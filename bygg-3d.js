@@ -3,7 +3,9 @@ if(window.THREE){
 const canvas=document.getElementById('threeCanvas');
 const colors=[0xf7f7f2,0x174f3d,0x6f8b9a,0x8f3327,0x202b26];
 let state=window.__morinState||{product:'Fönster',construction:'1+1',innerSprojs:'Nej',width:1200,height:1400,lufter:2,sprojs:'2:1',sprojsTop:'Inga',color:1,twoColor:'Ja',rombSize:100,brostning:900,doorType:'Enkeldörr',hinge:'Vänster',linolja:'Ja',rombGlass:'Rött',ncsOut:{s:54,c:33,h:325},ncsIn:{s:5,c:2,h:0},glass:'Energiglas',glassOut:'Restoverglas',glassIn:'Energiglas',windowType:'Vanligt',tvarpost:1200};
-const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+let renderer;
+try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});}
+catch(e){if(window.__morinThreeFailed)window.__morinThreeFailed();throw e;}
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 renderer.shadowMap.enabled=true;
 renderer.shadowMap.type=THREE.PCFSoftShadowMap;
@@ -317,5 +319,5 @@ document.getElementById('spinBtn').addEventListener('click',e=>{spin=!spin;e.tar
 window.addEventListener('morin-config',e=>{state=e.detail;build();});
 window.addEventListener('resize',resize);
 
-resize();build();animate();
+resize();build();animate();if(window.__morinThreeReady)window.__morinThreeReady();
 }

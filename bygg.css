@@ -177,3 +177,8 @@ html[data-theme="dark"] .bygg{--bg:#0e1512;--paper:#16211b;--ink:#eef7f1;--muted
 
 /* Sektionen i sidans formspråk: raka hörn, ingen ram som krockar med rubriken */
 .bygg{border:none;border-radius:0;overflow:visible}
+
+/* 3D-vyns ladd-/felstatus — aldrig en tom ruta utan förklaring */
+.bygg .three-wrap{position:relative}
+.bygg .three-status{position:absolute;left:0;right:0;top:150px;margin:0;text-align:center;color:#5a5a5a;font-size:15px;padding:0 24px}
+.bygg .three-status button{margin-top:12px;min-height:44px;padding:10px 18px;border:1px solid #8b6f47;background:#fff;color:#8b6f47;font:inherit;font-weight:bold;cursor:pointer}
