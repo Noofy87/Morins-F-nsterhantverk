@@ -335,17 +335,6 @@
     };
     img.src=url;
   }
-  document.getElementById('downloadPng').addEventListener('click',function(){
-    makeDrawingPng(function(blob){
-      if(!blob)return;
-      window.__ritningPng={size:blob.size,type:blob.type};
-      var a=document.createElement('a');
-      a.href=URL.createObjectURL(blob);
-      a.download='morins-ritning-'+state.width+'x'+state.height+'.png';
-      document.body.appendChild(a);a.click();a.remove();
-      setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
-    });
-  });
   window.__morinState=state;
   var originalRender=render;
   render=function(){originalRender();window.__morinState=state;window.dispatchEvent(new CustomEvent('morin-config',{detail:state}));updatePreview();};
