@@ -13,6 +13,7 @@
   var defaults={product:'Fönster',construction:'1+1',innerSprojs:'Nej',width:1200,height:1400,lufter:2,sprojs:'2:1',sprojsTop:'Inga',color:1,twoColor:'Ja',rombSize:100,brostning:900,doorType:'Enkeldörr',hinge:'Vänster',linolja:'Ja',rombGlass:'Rött',ncsOut:{s:54,c:33,h:325},ncsIn:{s:5,c:2,h:0},glass:'Energiglas',glassOut:'Restoverglas',glassIn:'Energiglas',windowType:'Vanligt',tvarpost:1200,saved:[],compare:56,job:'Nya kulturfönster',place:'',count:'',message:'',custName:'',custPhone:'',custEmail:''};
   var state=defaults;
   try{var sparat=JSON.parse(localStorage.getItem('morins-bygg')||'null');if(sparat)state=Object.assign({},defaults,sparat);}catch(e){}
+  state.job='Nya kulturfönster'; // givet på Kulturfönster-sidan — inget fält längre
   function save(){try{var s=Object.assign({},state);delete s.custName;delete s.custPhone;delete s.custEmail;delete s.message;localStorage.setItem('morins-bygg',JSON.stringify(s));}catch(e){}}
   var sw=document.getElementById('swatches');
   colors.forEach(function(c,i){var b=document.createElement('button');b.className='swatch';b.type='button';b.title=c.name;b.setAttribute('aria-label',c.name);b.style.background=c.value;b.addEventListener('click',function(){state.color=i;state.outHex=c.value;save();render();});sw.appendChild(b);});
