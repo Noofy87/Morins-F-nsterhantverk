@@ -167,8 +167,12 @@ function build(){
     const ybW=luftW+extL+extR, ybCx=(extR-extL)/2;
     const pivot=new THREE.Group();
     const hingeLeft=luftCols===1?(state.hinge!=='Höger'):l<luftCols/2;
-    pivot.position.set(hingeLeft?left-extL:left+luftW+extR,cellCy,0);
-    const sash=new THREE.Group();sash.position.x=hingeLeft?luftW/2+extL:-(luftW/2+extR);pivot.add(sash);
+    // Gångjärnsaxeln sitter på ytterbågens utsida (z=-52 mm, strax utanför
+    // YB-fronten -48), inte mitt i karmen — annars skär bågens gångjärnskant
+    // genom karmsidan när den öppnas. Bågen förskjuts lika mycket tillbaka,
+    // så stängt läge är exakt som förut.
+    pivot.position.set(hingeLeft?left-extL:left+luftW+extR,cellCy,-.052);
+    const sash=new THREE.Group();sash.position.x=hingeLeft?luftW/2+extL:-(luftW/2+extR);sash.position.z=.052;pivot.add(sash);
     const ybSide=isDoor?'TKDU-YB-sida':'TKFU-YB-sida';
     const ibSide=isDoor?'TKDU-IB-sida':'TKFU-IB-sida';
     // Ytterbåge (outer sash) with real profile geometry
