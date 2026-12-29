@@ -12,7 +12,7 @@
     "binding": "ASSETS",
     // Bara /api/* går genom workern; alla sidor serveras som
     // statiska filer exakt som förut.
-    "run_worker_first": ["/api/*"],
+    "run_worker_first": ["/api/*", "/images/apple-touch-icon.png", "/images/icon-192.png", "/images/icon-512.png"],
     // Felstavade adresser får en riktig 404-sida i sidans form.
     "not_found_handling": "404-page"
   }

@@ -11,6 +11,8 @@
 // Saknas nyckeln svarar funktionen 503 och sidan visar fallback
 // (öppna i mejl / ladda ner ritningen / ring).
 
+import { IKONER } from './icons.js';
+
 const MOTTAGARE = 'robin@morinsfonsterhantverk.se';
 const AVSANDARE = 'Morins Fönsterhantverk <offert@morinsfonsterhantverk.se>';
 
@@ -209,6 +211,11 @@ async function hanteraKontakt(request, env) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    const ikon = { '/images/apple-touch-icon.png': 'apple', '/images/icon-192.png': 'i192', '/images/icon-512.png': 'i512' }[url.pathname];
+    if (ikon) {
+      const bytes = Uint8Array.from(atob(IKONER[ikon]), (c) => c.charCodeAt(0));
+      return new Response(bytes, { headers: { 'Content-Type': 'image/png', 'Cache-Control': 'public, max-age=604800' } });
+    }
     if (url.pathname === '/api/offert') {
       if (request.method !== 'POST') {
         return svar(405, { ok: false, error: 'metod-ej-tillaten' });
