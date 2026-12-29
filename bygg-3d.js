@@ -203,11 +203,12 @@ function build(){
       sash.add(box(.014,effH,.014,spacer,-glassW/2,effY,-.003));
       sash.add(box(.014,effH,.014,spacer,glassW/2,effY,-.003));
     }
-    // Kittkant runt ytterglaset
-    sash.add(box(glassW,.02,.012,puttyMat,0,effY+effH/2-.014,-.038));
-    sash.add(box(glassW,.02,.012,puttyMat,0,effY-effH/2+.014,-.038));
-    sash.add(box(.02,effH,.012,puttyMat,-glassW/2+.014,effY,-.038));
-    sash.add(box(.02,effH,.012,puttyMat,glassW/2-.014,effY,-.038));
+    // Kittkant runt ytterglaset: smal sträng (~9 mm synlig) mot glaset.
+    // Bredare än så läses den som ett extra sidostycke/spröjs i vyn.
+    sash.add(box(glassW,.009,.010,puttyMat,0,effY+effH/2-.004,-.038));
+    sash.add(box(glassW,.009,.010,puttyMat,0,effY-effH/2+.004,-.038));
+    sash.add(box(.009,effH,.010,puttyMat,-glassW/2+.004,effY,-.038));
+    sash.add(box(.009,effH,.010,puttyMat,glassW/2-.004,effY,-.038));
     // Spröjsbild per luft, förankrad i bågen. Diagonala spröjs byggs som
     // rena geringade stycken (tjock linje extruderad) så mötena blir täta.
     window.__rombSize=state.rombSize||100;
@@ -249,7 +250,7 @@ function build(){
       const y1=effY+(g[1]-.5)*effH,y2=effY+(g[3]-.5)*effH;
       if(Math.hypot(x2-x1,y2-y1)<.01)return;
       if(Math.abs(x1-x2)<.001||Math.abs(y1-y2)<.001)
-        sash.add(box(Math.max(.030,Math.abs(x2-x1)),Math.max(.030,Math.abs(y2-y1)),.008,puttyMat,(x1+x2)/2,(y1+y2)/2,-.036));
+        sash.add(box(Math.max(.028,Math.abs(x2-x1)),Math.max(.028,Math.abs(y2-y1)),.008,puttyMat,(x1+x2)/2,(y1+y2)/2,-.036));
       else diagBar(x1,y1,x2,y2,puttyMat,-.04,.008);
     });
     // Utsidans kulör enbart på ytterbågens utsida: insidan av
