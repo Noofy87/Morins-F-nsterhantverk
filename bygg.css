@@ -174,3 +174,6 @@ html[data-theme="dark"] .bygg{--bg:#0e1512;--paper:#16211b;--ink:#eef7f1;--muted
 .bygg .underlag-details .summary{margin-top:10px}
 .bygg .textlink{background:none;border:none;padding:10px 0;font:inherit;font-size:15px;font-weight:bold;color:#8b6f47;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px}
 @media(min-width:760px){.bygg .quote{grid-template-columns:1fr;max-width:680px;margin:0 auto}}
+
+/* Sektionen i sidans formspråk: raka hörn, ingen ram som krockar med rubriken */
+.bygg{border:none;border-radius:0;overflow:visible}
