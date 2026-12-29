@@ -1,9 +1,9 @@
 // Morins Fönsterhantverk — Worker för statisk hemsida + offertförfrågan.
 //
-// Alla sidor serveras som statiska assets exakt som förut. Enda
-// dynamiska vägen är POST /api/offert från "Bygg ditt fönster"
-// (kulturfonster.html#bygg): tar emot formulär + ritning (PNG, base64)
-// och mejlar via Resend med ritningen som riktig bilaga.
+// Alla sidor serveras som statiska assets exakt som förut. Dynamiska
+// vägar: POST /api/offert från "Bygg ditt fönster" (kulturfonster.html#bygg)
+// och POST /api/kontakt från kontaktformuläret (kontakt.html, med upp till
+// 6 bilder). Båda mejlar via Resend med bilagorna som riktiga bilagor.
 //
 // Uppsättning (gjord 2026-12-29): domänen morinsfonsterhantverk.se är
 // verifierad i Resend (DKIM/SPF) och API-nyckeln ligger som Secret
@@ -111,6 +111,101 @@ async function hanteraOffert(request, env) {
   return svar(200, { ok: true });
 }
 
+const AMNEN = {
+  renovering: 'Renoveringsförfrågan',
+  kulturfönster: 'Nya kulturfönster',
+  annat: 'Kontakt',
+};
+
+async function hanteraKontakt(request, env) {
+  let data;
+  try {
+    data = await request.json();
+  } catch {
+    return svar(400, { ok: false, error: 'ogiltig-forfragan' });
+  }
+
+  if (text(data.website, 200)) return svar(200, { ok: true });
+  const startedAt = Number(data.startedAt) || 0;
+  if (startedAt && Date.now() - startedAt < 3000) {
+    return svar(400, { ok: false, error: 'for-snabbt' });
+  }
+
+  const name = text(data.name, 120);
+  const email = text(data.email, 160);
+  const phone = text(data.phone, 40);
+  const message = text(data.message, 6000);
+  const amneNyckel = AMNEN[data.amne] ? data.amne : 'annat';
+
+  if (!name || !email || !message) {
+    return svar(400, { ok: false, error: 'saknar-uppgifter' });
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return svar(400, { ok: false, error: 'ogiltig-epost' });
+  }
+
+  // Bilder: högst 6, nedskalade i webbläsaren till JPEG. Tak per bild och
+  // totalt så mejlet håller sig rimligt (base64-längder).
+  const bilder = Array.isArray(data.bilder) ? data.bilder : [];
+  if (bilder.length > 6) {
+    return svar(400, { ok: false, error: 'for-manga-bilder' });
+  }
+  let total = 0;
+  const bilagor = [];
+  for (let i = 0; i < bilder.length; i++) {
+    const b = bilder[i] && typeof bilder[i].data === 'string' ? bilder[i].data : '';
+    total += b.length;
+    if (!b || b.length > 3_000_000 || !/^[A-Za-z0-9+/=]+$/.test(b)) {
+      return svar(400, { ok: false, error: 'ogiltig-bild' });
+    }
+    bilagor.push({ filename: `bild-${i + 1}.jpg`, content: b });
+  }
+  if (total > 12_000_000) {
+    return svar(400, { ok: false, error: 'bilder-for-stora' });
+  }
+
+  if (!env.RESEND_API_KEY) {
+    return svar(503, { ok: false, error: 'ej-konfigurerad' });
+  }
+
+  const rader = [
+    `Namn: ${name}`,
+    `E-post: ${email}`,
+    phone ? `Telefon: ${phone}` : null,
+    `Ärende: ${AMNEN[amneNyckel]}`,
+    bilagor.length ? `Bilder: ${bilagor.length} bifogade` : null,
+    '',
+    message,
+  ].filter((r) => r !== null);
+
+  const payload = {
+    from: 'Morins Fönsterhantverk <kontakt@morinsfonsterhantverk.se>',
+    to: [MOTTAGARE],
+    reply_to: email,
+    subject: `${AMNEN[amneNyckel]} — ${name}`,
+    text: rader.join('\n'),
+  };
+  if (bilagor.length) payload.attachments = bilagor;
+
+  let res;
+  try {
+    res = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${env.RESEND_API_KEY}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(payload),
+    });
+  } catch {
+    return svar(502, { ok: false, error: 'skickning-misslyckades' });
+  }
+  if (!res.ok) {
+    return svar(502, { ok: false, error: 'skickning-misslyckades' });
+  }
+  return svar(200, { ok: true });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -119,6 +214,12 @@ export default {
         return svar(405, { ok: false, error: 'metod-ej-tillaten' });
       }
       return hanteraOffert(request, env);
+    }
+    if (url.pathname === '/api/kontakt') {
+      if (request.method !== 'POST') {
+        return svar(405, { ok: false, error: 'metod-ej-tillaten' });
+      }
+      return hanteraKontakt(request, env);
     }
     if (url.pathname.startsWith('/api/')) {
       return svar(404, { ok: false, error: 'hittades-inte' });

@@ -166,42 +166,161 @@ if(!ccGetConsent()){document.addEventListener('DOMContentLoaded',ccShowBanner);}
 <p style="margin:0 0 0.6rem"><strong>Öppettider</strong><br>Måndag–fredag 08:00–15:00</p>
 <p style="margin:0;padding-top:0.6rem;border-top:1px solid #e5e0d5"><a href="https://www.google.com/maps/search/?api=1&query=Morins+F%C3%B6nsterhantverk+Snickeri+%C3%96stersund" target="_blank" rel="noopener" style="color:#8b6f47;text-decoration:none;font-weight:bold">Se mina recensioner på Google →</a></p>
 </div>
-<p style="color:#5a5a5a"><em>Har du många bilder eller en skiss att skicka är det smidigast att mejla direkt. Jag svarar normalt inom 1–3 dagar.</em></p>
+<p style="color:#5a5a5a"><em>Jag svarar normalt inom 1–3 dagar.</em></p>
 <h2>Skicka ett meddelande</h2>
 <p>Föredrar du att skriva här så funkar det också — meddelandet skickas då direkt till min e-post.</p>
-<form id="contact-form" action="https://formspree.io/f/mqewarbq" method="POST">
+<form id="contact-form" novalidate>
 <label>Namn<input name="name" autocomplete="name" required></label>
 <label>E-post<input name="email" type="email" autocomplete="email" inputmode="email" required></label>
 <label>Telefon (frivilligt)<input name="phone" type="tel" autocomplete="tel" inputmode="tel"></label>
+<label>Vad gäller det?
+<select name="amne" id="contact-amne">
+<option value="renovering">Fönsterrenovering</option>
+<option value="kulturfönster">Nya kulturfönster</option>
+<option value="annat">Annat</option>
+</select></label>
 <label>Meddelande<textarea name="message" rows="5" required placeholder="Beskriv gärna så specifikt du kan."></textarea></label>
+<div class="bildval">
+<p style="margin:0 0 0.4rem">Bilder på fönstren (frivilligt)</p>
+<p style="margin:0 0 0.8rem;color:#5a5a5a;font-size:0.95rem">Bifoga gärna upp till 6 bilder — en översikt och närbilder på det som ser skadat ut hjälper mycket. Bilderna krymps automatiskt innan de skickas.</p>
+<label class="bildknapp" for="contact-bilder">Välj bilder</label>
+<input type="file" id="contact-bilder" accept="image/*" multiple hidden>
+<div id="bild-lista" class="bild-lista" aria-live="polite"></div>
+<p id="bild-fel" style="display:none;color:#a04545;font-size:0.95rem"></p>
+</div>
+<input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">
 <button type="submit" id="contact-submit">Skicka</button>
-<p id="contact-error" style="display:none;color:#a04545;margin-top:1rem;font-size:0.95rem">Något gick fel. Försök igen eller mejla mig direkt på <a href="mailto:robin@morinsfonsterhantverk.se" style="color:#8b6f47">robin@morinsfonsterhantverk.se</a>.</p>
+<p id="contact-error" style="display:none;color:#a04545;margin-top:1rem;font-size:0.95rem">Något gick fel. Dina uppgifter och bilder finns kvar här — försök igen, eller mejla mig direkt på <a href="mailto:robin@morinsfonsterhantverk.se" style="color:#8b6f47">robin@morinsfonsterhantverk.se</a> eller ring <a href="tel:+46633918060" style="color:#8b6f47">063-391 80 60</a>.</p>
 </form>
+<style>
+#contact-form select{width:100%;padding:0.6rem;border:1px solid #d4c9b0;background:#fff;font-family:inherit;font-size:1rem;margin-top:0.3rem;min-height:44px}
+#contact-form input,#contact-form textarea{min-height:44px;font-size:16px}
+.bildval{margin-bottom:1.2rem}
+.bildknapp{display:inline-flex;align-items:center;min-height:48px;padding:0.7rem 1.4rem;border:1px solid #8b6f47;color:#8b6f47;font-weight:bold;cursor:pointer;background:#fff}
+.bildknapp:hover{background:#f5efe3}
+.bild-lista{display:flex;flex-wrap:wrap;gap:0.7rem;margin-top:0.9rem}
+.bild-lista:empty{margin-top:0}
+.bild-item{position:relative;width:92px}
+.bild-item img{width:92px;height:92px;object-fit:cover;display:block;border:1px solid #e5e0d5}
+.bild-item button{position:absolute;top:-8px;right:-8px;width:30px;height:30px;border-radius:50%;border:1px solid #d4c9b0;background:#fff;color:#3a3a3a;font-size:16px;line-height:1;cursor:pointer;padding:0}
+.bild-item span{display:block;font-size:0.8rem;color:#5a5a5a;margin-top:0.25rem;text-align:center}
+</style>
 <script>
-document.getElementById('contact-form').addEventListener('submit', function(e) {
-  e.preventDefault();
-  var form = e.target;
+(function(){
+  var startedAt = Date.now();
+  var MAX_BILDER = 6, MAX_SIDA = 1600;
+  var bilder = []; // {data: base64-jpeg, url: objectURL för miniatyr}
+  var form = document.getElementById('contact-form');
   var btn = document.getElementById('contact-submit');
   var err = document.getElementById('contact-error');
-  err.style.display = 'none';
-  btn.disabled = true;
-  btn.textContent = 'Skickar...';
-  fetch(form.action, {
-    method: 'POST',
-    body: new FormData(form),
-    headers: {'Accept': 'application/json'}
-  }).then(function(response) {
-    if (response.ok) {
-      window.location.href = '/tack.html';
-    } else {
-      throw new Error('Formspree error');
+  var bildFel = document.getElementById('bild-fel');
+  var lista = document.getElementById('bild-lista');
+  var filInput = document.getElementById('contact-bilder');
+
+  // Förvalt ärende från länk, t.ex. kontakt.html?amne=renovering
+  var amne = new URLSearchParams(location.search).get('amne');
+  var sel = document.getElementById('contact-amne');
+  if (amne && sel.querySelector('option[value="' + amne + '"]')) sel.value = amne;
+
+  function visaFel(text){ bildFel.textContent = text; bildFel.style.display = text ? 'block' : 'none'; }
+
+  function ritaLista(){
+    lista.innerHTML = '';
+    bilder.forEach(function(b, i){
+      var div = document.createElement('div'); div.className = 'bild-item';
+      var img = document.createElement('img'); img.src = b.url; img.alt = 'Bild ' + (i+1);
+      var ta = document.createElement('button'); ta.type = 'button'; ta.textContent = '×';
+      ta.setAttribute('aria-label', 'Ta bort bild ' + (i+1));
+      ta.addEventListener('click', function(){ URL.revokeObjectURL(b.url); bilder.splice(i,1); ritaLista(); });
+      var cap = document.createElement('span'); cap.textContent = 'Bild ' + (i+1);
+      div.appendChild(img); div.appendChild(ta); div.appendChild(cap);
+      lista.appendChild(div);
+    });
+  }
+
+  // Skala ner till max 1600 px och JPEG — mobilbilder på 5–10 MB blir
+  // några hundra kB, fullt tillräckligt för att se skick och skador.
+  function krymp(fil){
+    return new Promise(function(resolve, reject){
+      var url = URL.createObjectURL(fil);
+      var img = new Image();
+      img.onload = function(){
+        var skala = Math.min(1, MAX_SIDA / Math.max(img.naturalWidth, img.naturalHeight));
+        var c = document.createElement('canvas');
+        c.width = Math.round(img.naturalWidth * skala);
+        c.height = Math.round(img.naturalHeight * skala);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        c.toBlob(function(blob){
+          if (!blob) { reject(new Error('tom')); return; }
+          blob.arrayBuffer().then(function(buf){
+            var bytes = new Uint8Array(buf), bin = '';
+            for (var i = 0; i < bytes.length; i += 0x8000) {
+              bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+            }
+            resolve({ data: btoa(bin), url: URL.createObjectURL(blob) });
+          }, reject);
+        }, 'image/jpeg', 0.82);
+        URL.revokeObjectURL(url);
+      };
+      img.onerror = function(){ URL.revokeObjectURL(url); reject(new Error('format')); };
+      img.src = url;
+    });
+  }
+
+  filInput.addEventListener('change', function(){
+    var filer = Array.prototype.slice.call(filInput.files || []);
+    filInput.value = '';
+    if (!filer.length) return;
+    visaFel('');
+    var plats = MAX_BILDER - bilder.length;
+    if (filer.length > plats) {
+      visaFel('Högst ' + MAX_BILDER + ' bilder — de första ' + plats + ' lades till.');
+      filer = filer.slice(0, plats);
     }
-  }).catch(function() {
-    btn.disabled = false;
-    btn.textContent = 'Skicka';
-    err.style.display = 'block';
+    filer.reduce(function(kedja, fil){
+      return kedja.then(function(){
+        return krymp(fil).then(function(b){ bilder.push(b); ritaLista(); },
+          function(){ visaFel('En bild kunde inte läsas (' + fil.name + ') och hoppades över. Prova gärna en annan.'); });
+      });
+    }, Promise.resolve());
   });
-});
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    err.style.display = 'none';
+    var fd = new FormData(form);
+    var payload = {
+      name: (fd.get('name') || '').trim(),
+      email: (fd.get('email') || '').trim(),
+      phone: (fd.get('phone') || '').trim(),
+      amne: fd.get('amne'),
+      message: (fd.get('message') || '').trim(),
+      website: fd.get('website') || '',
+      startedAt: startedAt,
+      bilder: bilder.map(function(b){ return { data: b.data }; })
+    };
+    if (!payload.name || !payload.email || !payload.message) {
+      err.textContent = 'Fyll i namn, e-post och meddelande så kan vi svara dig.';
+      err.style.display = 'block';
+      return;
+    }
+    btn.disabled = true;
+    btn.textContent = bilder.length ? 'Skickar med bilder…' : 'Skickar…';
+    fetch('/api/kontakt', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    }).then(function(r){
+      if (!r.ok) throw new Error('fel');
+      window.location.href = '/tack.html';
+    }).catch(function(){
+      btn.disabled = false;
+      btn.textContent = 'Skicka';
+      err.innerHTML = 'Något gick fel. Dina uppgifter och bilder finns kvar här — försök igen, eller mejla mig direkt på <a href="mailto:robin@morinsfonsterhantverk.se" style="color:#8b6f47">robin@morinsfonsterhantverk.se</a> eller ring <a href="tel:+46633918060" style="color:#8b6f47">063-391 80 60</a>.';
+      err.style.display = 'block';
+    });
+  });
+})();
 </script>
 </main>
 <footer>
