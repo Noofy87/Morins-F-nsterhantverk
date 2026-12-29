@@ -70,13 +70,22 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <h2>Personuppgifter</h2>
 <p>När du fyller i kontaktformuläret skickas dina uppgifter (namn, e-post, eventuell telefon och meddelande) direkt till min e-post via tjänsten Formspree. Uppgifterna används bara för att besvara ditt meddelande och sparas inte i något register.</p>
 
+<p>Använder du <a href="kulturfonster.html#bygg" style="color:#8b6f47">Bygg ditt fönster</a> på Kulturfönster-sidan och skickar en offertförfrågan, skickas dina uppgifter (namn, telefon eller e-post, ort och meddelande) tillsammans med din ritning och ditt offertunderlag till min e-post via tjänsten Resend. Uppgifterna används bara för att besvara din förfrågan och sparas inte i något register. Dina sparade offertposter lagras lokalt i din egen webbläsare — inga cookies och ingen spårning.</p>
+
 <h2>Frågor?</h2>
 <p>Hör gärna av dig om du har frågor om hur jag hanterar cookies eller personuppgifter — kontaktuppgifter finns på <a href="kontakt.html" style="color:#8b6f47">kontaktsidan</a>.</p>
 </main>
 <footer>
 <p><strong>Morins Fönsterhantverk &amp; Snickeri AB</strong></p>
-<p><a href="https://www.google.com/maps/search/?api=1&query=Morins+F%C3%B6nsterhantverk+Kolarev%C3%A4gen+12J+%C3%96stersund" target="_blank" rel="noopener" style="color:#ccc;text-decoration:none">Kolarevägen 12J · 831 72 Östersund</a> · 063-391 80 60</p>
+<p><a href="https://www.google.com/maps/search/?api=1&query=Morins+F%C3%B6nsterhantverk+Kolarev%C3%A4gen+12J+%C3%96stersund" target="_blank" rel="noopener" style="color:#ccc;text-decoration:none">Kolarevägen 12J · 831 72 Östersund</a> · <a href="tel:+46633918060">063-391 80 60</a></p>
 <p style="margin-top:1rem"><a href="kontakt.html">Kontakta mig</a> · <a href="#" onclick="ccOpenSettings();return false;">Ändra cookie-inställningar</a></p>
 </footer>
+<script>
+/* Krympande header på mobil (style.css, @media max-width:640px) */
+(function(){var h=document.querySelector('header');if(!h)return;var ticking=false;
+function update(){h.classList.toggle('compact',window.scrollY>140);ticking=false;}
+window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(update);}},{passive:true});
+update();})();
+</script>
 </body>
 </html>

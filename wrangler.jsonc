@@ -1,0 +1,17 @@
+{
+  // Morins Fönsterhantverk — statisk hemsida + offertfunktion.
+  // Projektet körs som Worker med statiska assets i Cloudflare.
+  // Utan den här filen vet wrangler inte vad som ska publiceras
+  // och bygget failar (det var det som hände 2026-12-20).
+  "name": "morinsfonsterhantverkhomepage",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-29",
+  "preview_urls": true,
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    // Bara /api/* går genom workern; alla sidor serveras som
+    // statiska filer exakt som förut.
+    "run_worker_first": ["/api/*"]
+  }
+}

@@ -24,3 +24,32 @@ form input,form textarea{width:100%;padding:0.6rem;border:1px solid #d4c9b0;back
 form button{background:#8b6f47;color:#fff;padding:0.8rem 2rem;border:none;cursor:pointer;font-size:1rem}
 .contact-box{background:#fff;border:1px solid #e5e0d5;padding:1.5rem 2rem;margin:2rem 0;display:inline-block;min-width:280px}
 @media(max-width:640px){.logo-img{height:90px}.hero h1{font-size:1.8rem}nav ul{gap:1rem;font-size:0.85rem}main{padding:2rem 1.2rem}}
+
+/* --- Mobilpaket 2026-12-20 (rapport: användarvänlighet) ---
+   Krympande header på mobil, ankaravstånd, tryckytor >=44px.
+   Endast tillägg; befintliga regler ovan är orörda. */
+html{scroll-padding-top:224px}
+nav a{display:inline-flex;align-items:center;min-height:44px;line-height:1.3;padding:0.55rem 0.35rem}
+.btn,.cta-block .cta-link,.text-link{display:inline-block;padding:0.72rem 0.25rem;margin-top:-0.72rem;margin-bottom:-0.72rem}
+footer a{display:inline-block;padding:0.72rem 0.25rem;margin-top:-0.72rem;margin-bottom:-0.72rem}
+footer a[href^="tel:"]{color:#ccc}
+@media(min-width:641px){
+  header{padding-top:1.15rem}
+  nav ul{margin-top:0.65rem}
+}
+@media(max-width:640px){
+  html{scroll-padding-top:119px}
+  body{padding-top:213px}
+  header{position:fixed;left:0;right:0;top:0;height:213px;padding:14px 12px 10px;overflow:hidden;transition:height 0.25s ease,padding 0.25s ease}
+  .logo-img{display:block;margin:0 auto;transition:height 0.25s ease}
+  nav ul{gap:4px 12px;margin-top:6px}
+  nav a{padding:0.55rem 0.2rem}
+  header.compact{height:105px;padding:8px 12px 6px;display:flex;align-items:center;gap:8px;text-align:left}
+  header.compact .logo-img{height:42px;margin:0}
+  header.compact nav{flex:1}
+  header.compact nav ul{margin-top:0;gap:2px 8px;justify-content:flex-end}
+  header.compact nav a{font-size:0.8rem;padding:0.5rem 0.2rem}
+}
+@media(prefers-reduced-motion:reduce){
+  header,.logo-img{transition:none}
+}
