@@ -356,7 +356,7 @@
             +(state.custPhone?' och ringer dig på '+state.custPhone:'')
             +(state.custEmail?(state.custPhone?' eller mejlar ':' och mejlar dig på ')+state.custEmail:'')
             +'.</p><p style="margin-top:8px"><b>Vad händer nu?</b> Vi tittar på underlaget och hör av oss — normalt inom 1–3 dagar. '
-            +(offertBilder.length?('Dina '+offertBilder.length+' foton följde med förfrågan.'):'Har du bilder på fönstren får du gärna mejla dem till robin@morinsfonsterhantverk.se.')+'</p>';
+            +(offertBilder.length?(offertBilder.length===1?'Ditt foto följde med förfrågan.':'Dina '+offertBilder.length+' foton följde med förfrågan.'):'Har du bilder på fönstren får du gärna mejla dem till robin@morinsfonsterhantverk.se.')+'</p>';
           done.classList.add('show');
           btn.innerHTML='Förfrågan skickad ✓';
           done.scrollIntoView({behavior:'smooth',block:'center'});
