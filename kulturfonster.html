@@ -85,7 +85,58 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 }
 </script>
 <style>
+
+.faq{margin:2.5rem 0 1rem}
+.faq details{border:1px solid #e5e0d5;background:#fff;margin-bottom:0.6rem}
+.faq summary{cursor:pointer;font-weight:bold;color:#3a3a3a;padding:1rem 1.2rem;min-height:44px;display:flex;align-items:center;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";margin-left:auto;color:#8b6f47;font-size:1.3rem;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq .faq-svar{padding:0 1.2rem 1.1rem;color:#5a5a5a;line-height:1.65}
+.faq .faq-svar p{margin:0 0 0.7rem}
+.faq .faq-svar ul{margin:0 0 0.7rem;padding-left:1.2rem}
+.faq .faq-svar li{margin-bottom:0.3rem}
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "1+1 eller 2+1 — vad ska jag välja?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Vid 1+1 sitter energiglaset i innerbågen och båda bågarna är kittade på traditionellt sätt. Vid 2+1 sitter en förseglad glaskassett i innerbågen. 2+1 är dyrare men ger också mer energibesparing — samtidigt är 1+1 med energiglas invändigt också bra. Båda går att få hos oss, och vad du väljer avgör du själv; vi hjälper dig att jämföra."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Kan ni matcha husets gamla fönster?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja, det är hela poängen. Det är allmogefönster med smäckra, vackra profiler och äkta kittad spröjs, där varje ruta är individuell. Vill du ha glas med gammalt utseende finns restoverglas, som efterliknar äldre munblåst glas väldigt väl. Bygg ditt fönster här på sidan, så ser du hur det blir."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Hur lång är leveranstiden på nya fönster?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Normalt ca 8–12 veckor från beställning, men det kan variera beroende på säsong och beläggning. När du beställer får du en beräknad leveransvecka av oss."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Hur långt åker ni?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Verkstaden finns i Östersund och vi tar jobb inom ca 10–12 mil därifrån. Hämtning och leverans kan ordnas mot kostnad — hör av dig så hittar vi en lösning."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -278,6 +329,13 @@ if(!ccGetConsent()){document.addEventListener('DOMContentLoaded',ccShowBanner);}
         </details>
       </div>
 </div>
+</section>
+<section class="faq">
+<h2>Vanliga frågor</h2>
+<details><summary>1+1 eller 2+1 — vad ska jag välja?</summary><div class="faq-svar"><p>Vid 1+1 sitter energiglaset i innerbågen och båda bågarna är kittade på traditionellt sätt. Vid 2+1 sitter en förseglad glaskassett i innerbågen. 2+1 är dyrare men ger också mer energibesparing — samtidigt är 1+1 med energiglas invändigt också bra. Båda går att få hos oss, och vad du väljer avgör du själv; vi hjälper dig att jämföra.</p></div></details>
+<details><summary>Kan ni matcha husets gamla fönster?</summary><div class="faq-svar"><p>Ja, det är hela poängen. Det är allmogefönster med smäckra, vackra profiler och äkta kittad spröjs, där varje ruta är individuell. Vill du ha glas med gammalt utseende finns restoverglas, som efterliknar äldre munblåst glas väldigt väl. Bygg ditt fönster här på sidan, så ser du hur det blir.</p></div></details>
+<details><summary>Hur lång är leveranstiden på nya fönster?</summary><div class="faq-svar"><p>Normalt ca 8–12 veckor från beställning, men det kan variera beroende på säsong och beläggning. När du beställer får du en beräknad leveransvecka av oss.</p></div></details>
+<details><summary>Hur långt åker ni?</summary><div class="faq-svar"><p>Verkstaden finns i Östersund och vi tar jobb inom ca 10–12 mil därifrån. Hämtning och leverans kan ordnas mot kostnad — hör av dig så hittar vi en lösning.</p></div></details>
 </section>
 </main>
 <footer>
