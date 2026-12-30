@@ -201,3 +201,14 @@ html[data-theme="dark"] .bygg{--bg:#0e1512;--paper:#16211b;--ink:#eef7f1;--muted
   .bygg .bygg-hopp a{flex:1;text-align:center;border:1px solid #d4c9b0;background:#faf8f4;color:#7a5f3a;font-weight:bold;font-size:13px;white-space:nowrap;padding:11px 2px;min-height:44px;display:flex;align-items:center;justify-content:center}
   .bygg #threeWrap,.bygg #offert{scroll-margin-top:400px}
 }
+
+/* Fotobilagor i offertformuläret (2026-12-30) */
+.bygg .bildval{margin-bottom:1.2rem}
+.bygg .bildknapp{display:inline-flex;align-items:center;min-height:48px;padding:0.7rem 1.4rem;border:1px solid #8b6f47;color:#8b6f47;font-weight:bold;cursor:pointer;background:#fff}
+.bygg .bildknapp:hover{background:#f5efe3}
+.bygg .bild-lista{display:flex;flex-wrap:wrap;gap:0.7rem;margin-top:0.9rem}
+.bygg .bild-lista:empty{margin-top:0}
+.bygg .bild-item{position:relative;width:92px}
+.bygg .bild-item img{width:92px;height:92px;object-fit:cover;display:block;border:1px solid #e5e0d5}
+.bygg .bild-item button{position:absolute;top:-8px;right:-8px;width:30px;height:30px;border-radius:50%;border:1px solid #d4c9b0;background:#fff;color:#3a3a3a;font-size:16px;line-height:1;cursor:pointer;padding:0}
+.bygg .bild-item span{display:block;font-size:0.8rem;color:#5a5a5a;margin-top:0.25rem;text-align:center}

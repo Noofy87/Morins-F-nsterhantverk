@@ -63,6 +63,26 @@ async function hanteraOffert(request, env) {
     return svar(400, { ok: false, error: 'ogiltig-ritning' });
   }
 
+  // Kundens egna foton: högst 6, nedskalade i webbläsaren till JPEG
+  // (samma tak som kontaktformuläret).
+  const bilder = Array.isArray(data.bilder) ? data.bilder : [];
+  if (bilder.length > 6) {
+    return svar(400, { ok: false, error: 'for-manga-bilder' });
+  }
+  let bilderTotal = 0;
+  const fotoBilagor = [];
+  for (let i = 0; i < bilder.length; i++) {
+    const b = bilder[i] && typeof bilder[i].data === 'string' ? bilder[i].data : '';
+    bilderTotal += b.length;
+    if (!b || b.length > 3_000_000 || !/^[A-Za-z0-9+/=]+$/.test(b)) {
+      return svar(400, { ok: false, error: 'ogiltig-bild' });
+    }
+    fotoBilagor.push({ filename: `foto-${i + 1}.jpg`, content: b });
+  }
+  if (bilderTotal > 12_000_000) {
+    return svar(400, { ok: false, error: 'bilder-for-stora' });
+  }
+
   if (!env.RESEND_API_KEY) {
     return svar(503, { ok: false, error: 'ej-konfigurerad' });
   }
@@ -81,6 +101,7 @@ async function hanteraOffert(request, env) {
     '',
     message ? `Meddelande:\n${message}` : null,
     png ? 'Ritningen bifogas som PNG.' : null,
+    fotoBilagor.length ? `Foton: ${fotoBilagor.length} bifogade` : null,
   ].filter((r) => r !== null);
 
   const payload = {
@@ -90,9 +111,10 @@ async function hanteraOffert(request, env) {
     text: rader.join('\n'),
   };
   if (email) payload.reply_to = email;
-  if (png) {
-    payload.attachments = [{ filename: 'ritning.png', content: png }];
-  }
+  const bilagor = [];
+  if (png) bilagor.push({ filename: 'ritning.png', content: png });
+  bilagor.push(...fotoBilagor);
+  if (bilagor.length) payload.attachments = bilagor;
 
   let res;
   try {

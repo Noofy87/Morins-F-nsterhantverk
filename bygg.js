@@ -262,6 +262,65 @@
     }else{box.classList.remove('show');box.innerHTML='';}
     return errors.length===0;
   }
+  // Fotobilagor till offertförfrågan (samma krympning som kontaktformuläret)
+  var offertBilder=[];
+  (function(){
+    var MAX_BILDER=6,MAX_SIDA=1600;
+    var filInput=document.getElementById('offert-bilder');
+    var lista=document.getElementById('offert-bild-lista');
+    var bildFel=document.getElementById('offert-bild-fel');
+    if(!filInput||!lista)return;
+    function visaFel(t){bildFel.textContent=t;bildFel.style.display=t?'block':'none';}
+    function ritaLista(){
+      lista.innerHTML='';
+      offertBilder.forEach(function(b,i){
+        var div=document.createElement('div');div.className='bild-item';
+        var img=document.createElement('img');img.src=b.url;img.alt='Foto '+(i+1);
+        var ta=document.createElement('button');ta.type='button';ta.textContent='×';
+        ta.setAttribute('aria-label','Ta bort foto '+(i+1));
+        ta.addEventListener('click',function(){URL.revokeObjectURL(b.url);offertBilder.splice(i,1);ritaLista();});
+        var cap=document.createElement('span');cap.textContent='Foto '+(i+1);
+        div.appendChild(img);div.appendChild(ta);div.appendChild(cap);
+        lista.appendChild(div);
+      });
+    }
+    function krymp(fil){
+      return new Promise(function(resolve,reject){
+        var url=URL.createObjectURL(fil);var img=new Image();
+        img.onload=function(){
+          var skala=Math.min(1,MAX_SIDA/Math.max(img.naturalWidth,img.naturalHeight));
+          var c=document.createElement('canvas');
+          c.width=Math.round(img.naturalWidth*skala);c.height=Math.round(img.naturalHeight*skala);
+          c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+          c.toBlob(function(blob){
+            if(!blob){reject(new Error('tom'));return;}
+            blob.arrayBuffer().then(function(buf){
+              var bytes=new Uint8Array(buf),bin='';
+              for(var i=0;i<bytes.length;i+=0x8000)bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+0x8000));
+              resolve({data:btoa(bin),url:URL.createObjectURL(blob)});
+            },reject);
+          },'image/jpeg',0.82);
+          URL.revokeObjectURL(url);
+        };
+        img.onerror=function(){URL.revokeObjectURL(url);reject(new Error('format'));};
+        img.src=url;
+      });
+    }
+    filInput.addEventListener('change',function(){
+      var filer=Array.prototype.slice.call(filInput.files||[]);
+      filInput.value='';
+      if(!filer.length)return;
+      visaFel('');
+      var plats=MAX_BILDER-offertBilder.length;
+      if(filer.length>plats){visaFel('Högst '+MAX_BILDER+' foton — de första '+plats+' lades till.');filer=filer.slice(0,plats);}
+      filer.reduce(function(kedja,fil){
+        return kedja.then(function(){
+          return krymp(fil).then(function(b){offertBilder.push(b);ritaLista();},
+            function(){visaFel('Ett foto kunde inte läsas ('+fil.name+') och hoppades över. Prova gärna ett annat.');});
+        });
+      },Promise.resolve());
+    });
+  })();
   document.getElementById('quoteForm').addEventListener('submit',function(e){
     e.preventDefault();
     if(!validateQuote())return;
@@ -280,6 +339,7 @@
           place:state.place,job:state.job,count:state.count,message:state.message,
           underlag:buildQuoteText(),
           png:String(reader.result||'').split(',')[1]||'',
+          bilder:offertBilder.map(function(b){return{data:b.data};}),
           website:document.getElementById('hpWebsite').value,
           startedAt:startedAt
         };
@@ -296,7 +356,7 @@
             +(state.custPhone?' och ringer dig på '+state.custPhone:'')
             +(state.custEmail?(state.custPhone?' eller mejlar ':' och mejlar dig på ')+state.custEmail:'')
             +'.</p><p style="margin-top:8px"><b>Vad händer nu?</b> Vi tittar på underlaget och hör av oss — normalt inom 1–3 dagar. '
-            +'Har du bilder på fönstren får du gärna mejla dem till robin@morinsfonsterhantverk.se.</p>';
+            +(offertBilder.length?('Dina '+offertBilder.length+' foton följde med förfrågan.'):'Har du bilder på fönstren får du gärna mejla dem till robin@morinsfonsterhantverk.se.')+'</p>';
           done.classList.add('show');
           btn.innerHTML='Förfrågan skickad ✓';
           done.scrollIntoView({behavior:'smooth',block:'center'});

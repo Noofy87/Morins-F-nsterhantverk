@@ -247,7 +247,7 @@ if(!ccGetConsent()){document.addEventListener('DOMContentLoaded',ccShowBanner);}
   
 
   <div id="offert">
-    <h3 class="bygg-sub">Skicka förfrågan</h3><div class="head"><p>Fyll i dina uppgifter så skickas ritningen och underlaget direkt till Morins Fönsterhantverk. Bifoga gärna bilder på fönstren i ett mejl efteråt.</p></div>
+    <h3 class="bygg-sub">Skicka förfrågan</h3><div class="head"><p>Fyll i dina uppgifter så skickas ritningen och underlaget direkt till Morins Fönsterhantverk. Bifoga gärna foton på dina befintliga fönster eller huset också — de följer med i samma förfrågan.</p></div>
     <div class="quote">
       <form id="quoteForm" novalidate>
         <div class="form-errors" id="formErrors" role="alert"></div>
@@ -258,6 +258,13 @@ if(!ccGetConsent()){document.addEventListener('DOMContentLoaded',ccShowBanner);}
         <label class="field">Ort<input id="place" placeholder="Till exempel Frösön"></label>
         <label class="field">Antal fönster<input id="count" type="number" min="1" placeholder="Till exempel 8"></label>
         <label class="field">Meddelande<textarea id="message" placeholder="Berätta gärna mer om ditt projekt (frivilligt)"></textarea></label>
+        <div class="bildval">
+          <p style="margin:0 0 0.8rem;color:#5a5a5a;font-size:0.95rem">Bifoga gärna upp till 6 foton — till exempel på fönstren som ska bytas eller fasaden de ska sitta i. Bilderna krymps automatiskt innan de skickas.</p>
+          <label class="bildknapp" for="offert-bilder">Välj foton</label>
+          <input type="file" id="offert-bilder" accept="image/*" multiple hidden>
+          <div id="offert-bild-lista" class="bild-lista" aria-live="polite"></div>
+          <p id="offert-bild-fel" style="display:none;color:#a04545;font-size:0.95rem"></p>
+        </div>
         <label class="hp" aria-hidden="true">Lämna tomt<input id="hpWebsite" type="text" tabindex="-1" autocomplete="off"></label>
         <input id="formStartedAt" type="hidden" value="">
         <button class="btn primary send-btn" id="sendQuote" type="submit">Skicka förfrågan</button>
