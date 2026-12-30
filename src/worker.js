@@ -45,7 +45,7 @@ async function hanteraOffert(request, env) {
   const name = text(data.name, 120);
   const phone = text(data.phone, 40);
   const email = text(data.email, 160);
-  const place = text(data.place, 120);
+  const place = text(data.place, 200);
   const job = text(data.job, 80);
   const count = text(String(data.count ?? ''), 10);
   const message = text(data.message, 4000);
@@ -87,12 +87,12 @@ async function hanteraOffert(request, env) {
     return svar(503, { ok: false, error: 'ej-konfigurerad' });
   }
 
-  const amne = `Offertförfrågan: ${job || 'Fönster'} — ${name}${place ? ', ' + place : ''}`;
+  const amne = `Offertförfrågan: ${job || 'Fönster'} — ${name}`;
   const rader = [
     `Namn: ${name}`,
     phone ? `Telefon: ${phone}` : null,
     email ? `E-post: ${email}` : null,
-    place ? `Ort: ${place}` : null,
+    place ? `Adress: ${place}` : null,
     job ? `Typ av jobb: ${job}` : null,
     count ? `Antal fönster: ${count}` : null,
     '',

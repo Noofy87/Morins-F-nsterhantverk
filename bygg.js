@@ -210,7 +210,7 @@
     if(state.custName)lines.push('Namn: '+state.custName);
     if(state.custPhone)lines.push('Telefon: '+state.custPhone);
     if(state.custEmail)lines.push('E-post: '+state.custEmail);
-    if(state.place)lines.push('Ort: '+state.place);
+    if(state.place)lines.push('Adress: '+state.place);
     var saved=state.saved||[];
     if(saved.length){
       var total=saved.reduce(function(a,it){return a+(Number(it.count)||1);},0);
