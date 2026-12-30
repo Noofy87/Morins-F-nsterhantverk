@@ -54,16 +54,15 @@ footer a[href^="tel:"]{color:#ccc}
   header,.logo-img{transition:none}
 }
 
-/* Bygg ditt fönster i menyn + knapp på startsidan (2026-12-30) */
-nav a.nav-bygg{border:1px solid #8b6f47;color:#7a5f3a;font-weight:bold;padding:0.55rem 0.9rem}
-nav a.nav-bygg:hover{background:#8b6f47;color:#fff;border-bottom-color:#8b6f47}
+
+/* Bygg ditt fönster som fristående flik under menyn (2026-12-30) */
+@media(min-width:641px){header{position:relative}}
+.bygg-flik{position:absolute;left:50%;bottom:0;transform:translate(-50%,50%);background:#7a5f3a;color:#fff;text-decoration:none;font-weight:bold;font-size:0.92rem;letter-spacing:0.02em;padding:0.5rem 1.5rem;white-space:nowrap;box-shadow:0 2px 8px rgba(60,45,25,0.25);z-index:60}
+.bygg-flik:hover{background:#8b6f47}
+@media(max-width:640px){
+  header{overflow:visible}
+  html{scroll-padding-top:134px}
+  .bygg-flik{font-size:0.88rem;padding:0.45rem 1.3rem}
+}
 .hero-btn{display:inline-block;margin-top:1.6rem;background:#7a5f3a;color:#fff;text-decoration:none;font-weight:bold;font-size:1.05rem;letter-spacing:0.02em;padding:0.9rem 1.9rem;border:1px solid #7a5f3a}
 .hero-btn:hover{background:#8b6f47;border-color:#8b6f47}
-@media(max-width:640px){
-  nav ul{gap:2px 10px}
-  nav a{font-size:0.82rem;padding:0.5rem 0.15rem}
-  nav a.nav-bygg{padding:0.45rem 0.65rem}
-  header.compact nav ul{gap:2px 6px}
-  header.compact nav a{font-size:0.75rem;padding:0.45rem 0.1rem}
-  header.compact nav a.nav-bygg{padding:0.4rem 0.5rem}
-}
