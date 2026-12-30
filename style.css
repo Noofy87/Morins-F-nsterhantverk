@@ -53,3 +53,17 @@ footer a[href^="tel:"]{color:#ccc}
 @media(prefers-reduced-motion:reduce){
   header,.logo-img{transition:none}
 }
+
+/* Bygg ditt fönster i menyn + knapp på startsidan (2026-12-30) */
+nav a.nav-bygg{border:1px solid #8b6f47;color:#7a5f3a;font-weight:bold;padding:0.55rem 0.9rem}
+nav a.nav-bygg:hover{background:#8b6f47;color:#fff;border-bottom-color:#8b6f47}
+.hero-btn{display:inline-block;margin-top:1.6rem;background:#7a5f3a;color:#fff;text-decoration:none;font-weight:bold;font-size:1.05rem;letter-spacing:0.02em;padding:0.9rem 1.9rem;border:1px solid #7a5f3a}
+.hero-btn:hover{background:#8b6f47;border-color:#8b6f47}
+@media(max-width:640px){
+  nav ul{gap:2px 10px}
+  nav a{font-size:0.82rem;padding:0.5rem 0.15rem}
+  nav a.nav-bygg{padding:0.45rem 0.65rem}
+  header.compact nav ul{gap:2px 6px}
+  header.compact nav a{font-size:0.75rem;padding:0.45rem 0.1rem}
+  header.compact nav a.nav-bygg{padding:0.4rem 0.5rem}
+}
