@@ -201,7 +201,8 @@ if(!ccGetConsent()){document.addEventListener('DOMContentLoaded',ccShowBanner);}
       <div>
         <h3>Rita ditt fönster — se det direkt</h3>
         <p>Välj mått, spröjs, färg och glas — ritningen uppdateras direkt och följer med när du skickar förfrågan. Slutliga mått och pris fastställs efter bedömning.</p>
-        <div class="drawing" style="margin-top:22px"><svg id="windowSvg" viewBox="0 0 560 600" role="img" aria-label="Dynamisk ritning av valt fönster"></svg></div>
+        <div class="preview-sticky"><div class="drawing" style="margin-top:22px" title="Tryck för större ritning"><svg id="windowSvg" viewBox="0 0 560 600" role="img" aria-label="Dynamisk ritning av valt fönster"></svg></div>
+        <nav class="bygg-hopp" aria-label="Hoppa i verktyget"><a href="#bygg">Ritning</a><a href="#threeWrap">3D-vy</a><a href="#offert">Skicka förfrågan</a></nav></div>
       </div>
       <div class="controls">
         <div class="control"><label>Produkt</label><div class="seg" data-group="product"><button data-value="Fönster">Fönster</button><button data-value="Fönsterdörr">Fönsterdörr</button></div></div>

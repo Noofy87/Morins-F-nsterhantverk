@@ -309,8 +309,12 @@ function resize(){
   const r=canvas.getBoundingClientRect(),w=Math.max(300,r.width),h=480;
   renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
 }
+let threeVisible=true;
+if('IntersectionObserver' in window)new IntersectionObserver(en=>{threeVisible=en[0].isIntersecting;},{rootMargin:'200px'}).observe(canvas);
 function animate(){
   requestAnimationFrame(animate);
+  if(!threeVisible)return;
+  window.__morinThreeBeat=Date.now();
   if(spin&&!dragging)theta+=.0035;
   camera.position.set(camTarget.x+radius*Math.sin(phi)*Math.sin(theta),camTarget.y+radius*Math.cos(phi),camTarget.z+radius*Math.sin(phi)*Math.cos(theta));
   camera.lookAt(camTarget);renderer.render(scene,camera);
@@ -324,5 +328,9 @@ document.getElementById('spinBtn').addEventListener('click',e=>{spin=!spin;e.tar
 window.addEventListener('morin-config',e=>{state=e.detail;build();});
 window.addEventListener('resize',resize);
 
+canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();});
+canvas.addEventListener('webglcontextrestored',()=>{resize();build();});
+window.addEventListener('morin-three-wake',()=>{resize();build();});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){resize();build();}});
 resize();build();animate();if(window.__morinThreeReady)window.__morinThreeReady();
 }

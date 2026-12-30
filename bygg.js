@@ -41,8 +41,10 @@
   function buildNcs(elId,key){var el=document.getElementById(elId);if(!el)return;
     el.innerHTML='<div style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:12px">'+presets.map(function(pr){var n=parseNcs(pr[1]);return '<button type="button" data-ncs="'+pr[1]+'" aria-label="'+pr[0]+' '+pr[1]+'" style="background:none;border:0;padding:0;cursor:pointer;text-align:center;width:64px"><span style="display:block;width:44px;height:44px;margin:0 auto;border-radius:50%;background:'+ncsHex(n)+';border:3px solid transparent;outline:1px solid #d4c9b0"></span><span style="display:block;margin-top:5px;font-size:11px;font-weight:bold;color:#2b2b2b;line-height:1.25">'+pr[0]+'</span><span style="display:block;font-size:10px;color:#5a5a5a">'+pr[1]+'</span></button>';}).join('')+'</div>'
     +'<div style="display:flex;gap:8px"><input type="text" placeholder="Egen NCS-kod, t.ex. S 3020-G10Y" aria-label="Egen NCS-kod" style="flex:1;min-width:0;border-radius:0;border:1px solid #d4c9b0;background:#fff;color:#2b2b2b;padding:10px 14px;min-height:44px;font:inherit"><button type="button" class="btn ghost" style="padding:10px 16px">Använd</button></div><p class="note" data-err style="color:#8c2f22"></p>'
+    +'<details class="ncs-more"><summary>Annan kulör — hela NCS-skalan</summary>'
     +['Svarthet','Kulörthet','Kulörton'].map(function(l,i){return '<label style="margin-top:8px">'+l+' <output></output></label><input type="range" min="0" max="'+(i===2?400:90)+'" step="'+(i===2?5:1)+'">';}).join('')
-    +'<p class="note" style="color:#5a5a5a">Standardkulörer ovan, egen kod i textfältet eller hela NCS-skalan med reglagen. Koden följer med i offerten. Skärmkulören är vägledande.</p>';
+    +'</details>'
+    +'<p class="note" style="color:#5a5a5a">Standardkulörer ovan eller egen kod i textfältet. Koden följer med i offerten. Skärmkulören är vägledande.</p>';
     function apply(n){state[key]=n;el.querySelectorAll('input[type=range]').forEach(function(r,i){r.value=n[['s','c','h'][i]];el.querySelectorAll('output')[i].textContent=Math.round(n[['s','c','h'][i]]);});save();render();}
     el.querySelectorAll('[data-ncs]').forEach(function(b){b.addEventListener('click',function(){apply(parseNcs(b.dataset.ncs));});});
     var txt=el.querySelector('input[type=text]');
@@ -374,10 +376,39 @@
   window.__morinThreeFailed=function(){
     threeStatus('3D-vyn stöds inte i den här webbläsaren. Ritningen ovan fungerar som vanligt.');
   };
+  // Ritningen: tryck för större/småare på mobil
+  var drawingEl=document.querySelector('.bygg .drawing');
+  if(drawingEl)drawingEl.addEventListener('click',function(){drawingEl.classList.toggle('big');});
+  // 3D-vakt: ladda tidigt, starta om vid fastnad laddning eller fryst sida (iPhone)
+  var threeReady=false,threeWatchdog=null,watchdogRetries=0;
+  var origReady=window.__morinThreeReady;
+  window.__morinThreeReady=function(){threeReady=true;if(threeWatchdog)clearTimeout(threeWatchdog);origReady();};
+  var origStart=startThree;
+  startThree=function(){
+    if(threeStarted)return;origStart();
+    if(threeWatchdog)clearTimeout(threeWatchdog);
+    threeWatchdog=setTimeout(function(){
+      if(!threeReady&&watchdogRetries<2){watchdogRetries++;threeStarted=false;startThree();}
+    },12000);
+  };
+  window.addEventListener('pageshow',function(e){
+    if(e.persisted){
+      if(threeStarted&&!threeReady){threeStarted=false;startThree();}
+      else if(threeReady)window.dispatchEvent(new Event('morin-three-wake'));
+    }
+  });
+  setInterval(function(){
+    if(!threeReady||document.hidden)return;
+    var r=wrap?wrap.getBoundingClientRect():null;
+    if(r&&(r.bottom<0||r.top>window.innerHeight))return;
+    var beat=window.__morinThreeBeat||0;
+    if(Date.now()-beat>6000)window.dispatchEvent(new Event('morin-three-wake'));
+  },5000);
   var wrap=document.getElementById('threeWrap');
+  var byggSec=document.getElementById('bygg');
   if(wrap&&'IntersectionObserver' in window){
-    var tio=new IntersectionObserver(function(en){if(en[0].isIntersecting){startThree();tio.disconnect();}},{rootMargin:'300px'});
-    tio.observe(wrap);
+    var tio=new IntersectionObserver(function(en){if(en[0].isIntersecting){startThree();tio.disconnect();}},{rootMargin:'800px'});
+    tio.observe(byggSec||wrap);
   }else if(wrap){startThree();}
   render();
 })();
